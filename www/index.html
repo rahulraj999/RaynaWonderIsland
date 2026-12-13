@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Rayna Wonder Island</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff6b35">
+<style>
+  :root {
+    --sky-top: #1294f2;
+    --sky-mid: #5fd0ff;
+    --sky-bot: #d6f7ff;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bot) 100%);
+    transition: background 1s ease;
+  }
+  body.night-mode {
+    --sky-top: #070d26;
+    --sky-mid: #1a2460;
+    --sky-bot: #3c2f7c;
+  }
+
+  #fx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* Living 3D-Shaded World Background */
+  .world-bg {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .sky-sun {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 78px;
+    height: 78px;
+    cursor: pointer;
+    z-index: 6;
+    animation: floatSlow 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(255, 224, 51, 0.95));
+    transition: transform 0.3s cubic-bezier(.34,1.56,.64,1);
+  }
+  .sky-sun:active { transform: scale(1.25) rotate(35deg); }
+  .cloud {
+    position: absolute;
+    cursor: pointer;
+    z-index: 4;
+    filter: drop-shadow(0 8px 12px rgba(0, 80, 140, 0.2));
+  }
+  .cloud-1 { top: 20px; left: -12%; width: 128px; animation: drift 26s linear infinite; }
+  .cloud-2 { top: 76px; left: -22%; width: 102px; animation: drift 34s linear infinite 9s; }
+  .cloud-3 { top: 44px; left: -18%; width: 88px; animation: drift 29s linear infinite 17s; }
+
+  .butterfly {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    z-index: 5;
+    cursor: pointer;
+    animation: flyPath 16s ease-in-out infinite;
+  }
+  .butterfly-2 {
+    top: 28%;
+    animation: flyPath 21s ease-in-out infinite reverse 4s;
+  }
+
+  .meadow-hills {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 135px;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .hill-back {
+    position: absolute;
+    bottom: 24px;
+    left: -10%;
+    width: 120%;
+    height: 110px;
+    background: radial-gradient(ellipse at 50% 0%, #8bc34a 0%, #558b2f 75%);
+    border-radius: 50% 50% 0 0;
+  }
+  .hill-front {
+    position: absolute;
+    bottom: 0;
+    left: -15%;
+    width: 130%;
+    height: 85px;
+    background: linear-gradient(180deg, #64dd17 0%, #2e7d32 100%);
+    border-radius: 50% 50% 0 0;
+    box-shadow: inset 0 8px 18px rgba(255,255,255,0.35);
+  }
+
+  /* App Screens */
+  .screen {
+    position: fixed;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    z-index: 10;
+    padding: env(safe-area-inset-top, 10px) 12px env(safe-area-inset-bottom, 10px);
+  }
+  .screen.active { display: flex; animation: screenIn 0.36s cubic-bezier(.22,1,.36,1); }
+
+  /* 3D-Shaded Animated Character Rig (Real Photo Head + Pixar-Style Moving Body) */
+  .char-rig {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .char-rig.walking { animation: walkStep 0.45s ease-in-out infinite; }
+  .char-rig.cheering { animation: cheerJump 0.55s ease-in-out infinite; }
+  .char-rig.idle { animation: breatheIdle 2.8s ease-in-out infinite; }
+  .char-head-wrap {
+    position: relative;
+    z-index: 3;
+  }
+  .char-head {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.32), 0 0 0 4px var(--ring, #ff4081);
+    background: #fff3e0;
+    display: block;
+  }
+  .char-crown {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 38px;
+    height: 24px;
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.3));
+  }
+  .char-body-svg {
+    width: 76px;
+    height: 62px;
+    margin-top: -10px;
+    z-index: 2;
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,0.28));
+  }
+  .char-arm-l { transform-origin: 22px 18px; animation: waveArmL 1.8s ease-in-out infinite; }
+  .char-arm-r { transform-origin: 58px 18px; animation: waveArmR 1.8s ease-in-out infinite; }
+  .char-rig.cheering .char-arm-l { animation: cheerArmL 0.45s ease-in-out infinite; }
+  .char-rig.cheering .char-arm-r { animation: cheerArmR 0.45s ease-in-out infinite; }
+  .char-tag {
+    margin-top: -4px;
+    background: linear-gradient(180deg, #ff4081, #c51162);
+    color: #fff;
+    border: 2.5px solid #fff;
+    border-radius: 14px;
+    padding: 2px 10px;
+    font-size: 0.78rem;
+    font-weight: 900;
+    white-space: nowrap;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.28);
+    z-index: 4;
+  }
+
+  /* Splash Screen */
+  #screen-splash {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 14px;
+  }
+  .splash-stage {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+  }
+  .title-badge {
+    background: linear-gradient(135deg, #ff1744 0%, #ff8f00 55%, #ffd600 100%);
+    padding: 12px 24px;
+    border-radius: 32px;
+    border: 4px solid #fff;
+    box-shadow: 0 12px 26px rgba(255, 23, 68, 0.42), inset 0 4px 10px rgba(255,255,255,0.6);
+    transform: rotate(-1.2deg);
+  }
+  .title-badge h1 {
+    font-size: 1.82rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 3px 0 #b71c1c, 0 6px 12px rgba(0,0,0,0.28);
+  }
+  .title-badge p {
+    font-size: 0.96rem;
+    font-weight: 900;
+    color: #fffde7;
+    margin-top: 3px;
+  }
+
+  /* Glossy 3D Arcade Buttons */
+  .btn-3d {
+    position: relative;
+    border: 4px solid #fff;
+    border-radius: 36px;
+    font-weight: 900;
+    color: #fff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.35);
+    transition: transform 0.12s ease;
+    overflow: hidden;
+  }
+  .btn-3d::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 10%;
+    width: 80%;
+    height: 36%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.62), rgba(255,255,255,0));
+    border-radius: 20px;
+    pointer-events: none;
+  }
+  .btn-3d:active { transform: translateY(5px) scale(0.95); }
+  .btn-play {
+    background: linear-gradient(180deg, #43e97b 0%, #0f9b8e 100%);
+    box-shadow: 0 9px 0 #096860, 0 16px 28px rgba(0,0,0,0.35);
+    padding: 15px 40px;
+    font-size: 1.38rem;
+    animation: pulseGlow 1.9s infinite;
+  }
+  .btn-gold {
+    background: linear-gradient(180deg, #ffea00 0%, #ff8f00 100%);
+    box-shadow: 0 7px 0 #c66900, 0 12px 20px rgba(0,0,0,0.28);
+    color: #4a148c;
+    text-shadow: none;
+    padding: 10px 22px;
+    font-size: 1rem;
+  }
+  .btn-pink {
+    background: linear-gradient(180deg, #ff4081 0%, #c51162 100%);
+    box-shadow: 0 7px 0 #880e4f, 0 12px 20px rgba(0,0,0,0.28);
+    padding: 11px 22px;
+    font-size: 1rem;
+  }
+
+  /* HUD Bar */
+  .hud-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 7px 9px;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 3px solid rgba(255, 255, 255, 0.88);
+    border-radius: 26px;
+    box-shadow: 0 8px 20px rgba(0, 40, 80, 0.18);
+    z-index: 20;
+    margin-bottom: 8px;
+  }
+  .hud-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.24);
+    flex-shrink: 0;
+  }
+  .hud-btn:active { transform: translateY(3px) scale(0.92); }
+  .hud-home { background: linear-gradient(180deg, #ff5f6d, #d81b60); }
+  .hud-sound { background: linear-gradient(180deg, #38ef7d, #11998e); }
+  .hud-party { background: linear-gradient(180deg, #ff9800, #e65100); width: auto; border-radius: 20px; padding: 0 10px; font-size: 0.72rem; font-weight: 900; color: #fff; }
+  .hud-title {
+    flex: 1;
+    text-align: center;
+    font-size: 1.04rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 2px 5px rgba(0, 35, 80, 0.58);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .star-pill {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: linear-gradient(180deg, #ffd54f, #ff8f00);
+    border: 3px solid #fff;
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 0.96rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 2px 3px rgba(0,0,0,0.35);
+    box-shadow: 0 4px 0 #c66900;
+    flex-shrink: 0;
+  }
+
+  /* Live Study Companion Strip (Rayna Studying + Chhota + Mahi + Dev Always Alive!) */
+  .companion-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.88), rgba(255,248,225,0.92));
+    border: 3.5px solid #fff;
+    border-radius: 24px;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+    z-index: 15;
+  }
+  .comp-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .comp-left img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3.5px solid #ff4081;
+    box-shadow: 0 4px 10px rgba(255, 64, 129, 0.35);
+    animation: breatheIdle 2.4s ease-in-out infinite;
+  }
+  .comp-text h4 { font-size: 0.92rem; font-weight: 900; color: #c51162; }
+  .comp-text p { font-size: 0.74rem; font-weight: 800; color: #4e342e; }
+  .comp-pals {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+  .comp-pals img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2.5px solid #ff9800;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.22);
+    transition: transform 0.15s;
+  }
+  .comp-pals img:active { transform: scale(1.25) rotate(8deg); }
+
+  .scroll-body {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 2px 2px 24px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .scroll-body::-webkit-scrollbar { display: none; }
+
+  /* Hub Grid */
+  .island-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding-bottom: 14px;
+  }
+  .portal-card {
+    position: relative;
+    border-radius: 26px;
+    border: 4px solid #fff;
+    padding: 13px 10px 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.22), 0 14px 22px rgba(0,0,0,0.22);
+    transition: transform 0.14s cubic-bezier(.34,1.56,.64,1);
+    overflow: hidden;
+  }
+  .portal-card::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 10%;
+    width: 80%;
+    height: 35%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.52), rgba(255,255,255,0));
+    border-radius: 18px;
+    pointer-events: none;
+  }
+  .portal-card:active { transform: translateY(5px) scale(0.95); }
+  .p-name   { background: linear-gradient(135deg, #ff1744 0%, #ff6d00 55%, #ffd600 100%); grid-column: span 2; flex-direction: row; justify-content: space-around; padding: 12px 14px; }
+  .p-abc    { background: linear-gradient(160deg, #00c6ff 0%, #0052d4 100%); }
+  .p-hindi  { background: linear-gradient(160deg, #ff9966 0%, #ff5e62 100%); }
+  .p-num    { background: linear-gradient(160deg, #a8ff78 0%, #11998e 100%); }
+  .p-safari { background: linear-gradient(160deg, #f7971e 0%, #ffd200 100%); }
+  .p-game   { background: linear-gradient(160deg, #c471ed 0%, #6a11cb 100%); }
+  .p-family { background: linear-gradient(160deg, #ff512f 0%, #dd2476 100%); }
+
+  .portal-art {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: floatSlow 3.3s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  .portal-card h2 {
+    font-size: 1.04rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.38);
+    line-height: 1.15;
+  }
+  .portal-card span {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: rgba(255,255,255,0.96);
+    background: rgba(0,0,0,0.22);
+    padding: 3px 10px;
+    border-radius: 12px;
+    display: inline-block;
+    margin-top: 3px;
+  }
+
+  /* ============================================
+     NAME BONDING MAGIC ROOM ("मेरा नाम: रायना")
+  ============================================ */
+  .name-stage {
+    background: linear-gradient(165deg, #fffde7 0%, #ffe0b2 100%);
+    border: 5px solid #fff;
+    border-radius: 30px;
+    padding: 16px 12px;
+    text-align: center;
+    box-shadow: 0 14px 28px rgba(0,0,0,0.24);
+  }
+  .name-letters-row {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin: 14px 0 10px;
+    flex-wrap: wrap;
+  }
+  .name-letter-tile {
+    width: 52px;
+    height: 60px;
+    border-radius: 18px;
+    border: 3.5px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.85rem;
+    font-weight: 900;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.24);
+    transition: transform 0.16s cubic-bezier(.34,1.56,.64,1);
+  }
+  .name-letter-tile.lit { transform: scale(1.2) translateY(-8px) rotate(-4deg); box-shadow: 0 0 22px #ffd600, 0 6px 0 rgba(0,0,0,0.2); }
+
+  /* ============================================
+     AUTOMATIC CARETAKING BREAK OVERLAY
+  ============================================ */
+  .overlay-stage {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg, #1ea7fd 0%, #8be0ff 54%, #7cb342 54%, #2e7d32 100%);
+    z-index: 800;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: env(safe-area-inset-top, 14px) 14px env(safe-area-inset-bottom, 16px);
+    overflow: hidden;
+  }
+  .overlay-stage.show { display: flex; animation: fadeIn 0.35s ease; }
+
+  .speech-cloud {
+    width: 100%;
+    max-width: 390px;
+    background: #fff;
+    border: 4px solid #ff9800;
+    border-radius: 26px;
+    padding: 12px 16px;
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: #c2185b;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.24);
+    z-index: 25;
+  }
+
+  .care-scene {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: 18px;
+  }
+
+  /* 3D Colorful House Backdrop in Care & Family Break */
+  .mini-house {
+    position: absolute;
+    bottom: 62px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 240px;
+    height: 220px;
+    z-index: 2;
+  }
+  .mh-roof {
+    width: 260px;
+    height: 82px;
+    margin-left: -10px;
+    background: linear-gradient(180deg, #ff1744, #ad1457);
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    filter: drop-shadow(0 6px 6px rgba(0,0,0,0.28));
+  }
+  .mh-wall {
+    width: 224px;
+    height: 142px;
+    margin: -4px auto 0;
+    background: linear-gradient(180deg, #fff59d, #ffca28);
+    border: 5px solid #fff;
+    border-radius: 0 0 18px 18px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.28);
+  }
+  .mh-door-frame {
+    width: 86px;
+    height: 108px;
+    background: #2b140e;
+    border: 4px solid #fff;
+    border-bottom: none;
+    border-radius: 42px 42px 0 0;
+    perspective: 550px;
+    position: relative;
+  }
+  .mh-door-leaf {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #ff7043, #bf360c);
+    border-radius: 38px 38px 0 0;
+    transform-origin: left center;
+    transition: transform 0.7s cubic-bezier(.34,1.3,.64,1);
+  }
+  .mh-door-frame.open .mh-door-leaf { transform: rotateY(-125deg); }
+
+  /* Moving Elder Actor + Treat */
+  .elder-actor {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.35);
+    opacity: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 15;
+    transition: all 0.9s cubic-bezier(.22,1,.36,1);
+  }
+  .elder-actor.arrived {
+    left: 66%;
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+  .elder-actor.leaving {
+    left: 50%;
+    bottom: 72px;
+    transform: translateX(-50%) scale(0.3);
+    opacity: 0;
+  }
+
+  /* Rayna Seated/Standing Left Side Receiving
