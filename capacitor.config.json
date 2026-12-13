@@ -1,0 +1,8 @@
+{
+  "appId": "com.rahulraj.raynawonderisland",
+  "appName": "Rayna Wonder Island",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
