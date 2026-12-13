@@ -1,0 +1,16 @@
+{
+  "name": "Rayna Wonder Island",
+  "short_name": "Rayna Island",
+  "start_url": "index.html",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#0b192c",
+  "theme_color": "#ff6b35",
+  "icons": [
+    {
+      "src": "assets/images/rayna.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
