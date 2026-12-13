@@ -611,4 +611,1659 @@
     opacity: 0;
   }
 
-  /* Rayna Seated/Standing Left Side Receiving
+  /* Rayna Seated/Standing Left Side Receiving Care */
+  .rayna-receiver {
+    position: absolute;
+    bottom: 20px;
+    left: 20%;
+    transform: translateX(-50%);
+    z-index: 16;
+  }
+
+  .treat-item-btn {
+    position: relative;
+    width: 96px;
+    height: 110px;
+    background: radial-gradient(circle at 50% 45%, #fffde7, #ffe082);
+    border: 4px solid #fff;
+    border-radius: 26px;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.32), 0 0 0 5px #00e676;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    animation: treatWiggle 1.4s ease-in-out infinite;
+    transition: transform 0.55s cubic-bezier(.34,1.56,.64,1), opacity 0.45s ease;
+  }
+  .treat-item-btn.flying {
+    transform: translate(-115px, -12px) scale(1.15) rotate(-14deg);
+  }
+  .treat-item-btn.finished {
+    transform: translate(-115px, -12px) scale(0.2);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .treat-art { width: 68px; height: 68px; }
+  .treat-lbl { font-size: 0.76rem; font-weight: 900; color: #bf360c; background: #fff; padding: 2px 8px; border-radius: 10px; }
+
+  /* ============================================
+     5-MINUTE FULL FAMILY PLAYTIME BREAK OVERLAY
+  ============================================ */
+  .party-lawn {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    overflow: hidden;
+  }
+  .party-rayna-walker {
+    position: absolute;
+    bottom: 18px;
+    left: 16%;
+    z-index: 20;
+    transition: all 1.1s cubic-bezier(.22,1,.36,1);
+  }
+  .party-rayna-walker.at-door {
+    left: 50%;
+    bottom: 92px;
+    transform: translateX(-50%) scale(0.88);
+  }
+  .party-rayna-walker.playing {
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%) scale(1.06);
+  }
+
+  .party-crowd {
+    position: relative;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 8px 4px 10px;
+    z-index: 18;
+    opacity: 0;
+    transform: scale(0.5) translateY(30px);
+    transition: all 0.7s cubic-bezier(.34,1.56,.64,1);
+  }
+  .party-crowd.out {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  .party-member-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    animation: heroBounce 1.9s ease-in-out infinite;
+  }
+  .party-member-cell:nth-child(even) { animation-delay: 0.35s; }
+  .party-member-cell img {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3), 0 0 0 4px #ffeb3b;
+    background: #fff;
+  }
+  .party-member-cell span {
+    margin-top: -6px;
+    background: linear-gradient(180deg, #ff4081, #c51162);
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 12px;
+    padding: 1px 8px;
+    font-size: 0.72rem;
+    font-weight: 900;
+  }
+  .party-ball {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    top: 32%;
+    left: 18%;
+    z-index: 25;
+    cursor: pointer;
+    transition: left 0.55s cubic-bezier(.34,1.56,.64,1), top 0.55s cubic-bezier(.34,1.56,.64,1), transform 0.55s ease;
+    filter: drop-shadow(0 8px 10px rgba(0,0,0,0.35));
+  }
+  .party-timer-pill {
+    background: linear-gradient(180deg, #ffea00, #ff6d00);
+    color: #4a148c;
+    border: 3px solid #fff;
+    border-radius: 22px;
+    padding: 6px 16px;
+    font-size: 0.95rem;
+    font-weight: 900;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+  }
+
+  /* Standard Learning Grids */
+  .tabs-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px; }
+  .tabs-row::-webkit-scrollbar { display: none; }
+  .tab-pill {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: 3px solid #fff;
+    background: rgba(255,255,255,0.3);
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.86rem;
+    cursor: pointer;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+  .tab-pill.active {
+    background: linear-gradient(180deg, #ffeb3b, #ff9800);
+    color: #3e2723;
+    text-shadow: none;
+    box-shadow: 0 4px 0 #e65100;
+  }
+
+  .tile-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tile-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+  .tile-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .magic-tile {
+    position: relative;
+    border: 3px solid #fff;
+    border-radius: 22px;
+    padding: 12px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 4px;
+    color: #fff;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.24), 0 10px 16px rgba(0,0,0,0.18);
+    overflow: hidden;
+  }
+  .magic-tile::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 12%;
+    width: 76%;
+    height: 32%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0));
+    border-radius: 14px;
+    pointer-events: none;
+  }
+  .magic-tile:active { transform: scale(1.12) translateY(-4px); }
+  .tile-big { font-size: 1.95rem; line-height: 1.05; text-shadow: 0 3px 5px rgba(0,0,0,0.32); }
+  .tile-sub { font-size: 0.78rem; background: rgba(0,0,0,0.22); padding: 2px 8px; border-radius: 10px; }
+
+  .safari-card {
+    border: 4px solid #fff;
+    border-radius: 26px;
+    padding: 14px 8px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.22), 0 12px 20px rgba(0,0,0,0.2);
+  }
+  .safari-card:active { transform: scale(1.08) rotate(2deg); }
+  .safari-art { width: 84px; height: 84px; animation: floatSlow 3.2s ease-in-out infinite; }
+  .safari-card h3 { font-size: 1.04rem; font-weight: 900; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.45); }
+  .safari-card span { font-size: 0.8rem; font-weight: 800; color: #fffde7; background: rgba(0,0,0,0.25); padding: 2px 10px; border-radius: 12px; }
+
+  .family-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .family-card {
+    background: linear-gradient(180deg, #ffffff 0%, #fff4e6 100%);
+    border: 4px solid #fff;
+    border-radius: 26px;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 8px 0 #e65100, 0 12px 20px rgba(0,0,0,0.22);
+    cursor: pointer;
+  }
+  .family-card img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #ff9800;
+    background: #ffe0b2;
+  }
+  .family-card h3 { font-size: 1.02rem; font-weight: 900; color: #d81b60; }
+  .family-card p { font-size: 0.78rem; font-weight: 800; color: #4e342e; }
+
+  .quiz-banner {
+    background: linear-gradient(135deg, #ff0080, #7928ca);
+    border: 4px solid #fff;
+    border-radius: 24px;
+    padding: 11px 13px;
+    margin-bottom: 12px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .quiz-banner p { font-size: 0.92rem; font-weight: 900; line-height: 1.25; }
+  .quiz-btn {
+    background: linear-gradient(180deg, #ffea00, #ff9100);
+    color: #4a148c;
+    border: 3px solid #fff;
+    border-radius: 18px;
+    padding: 8px 13px;
+    font-weight: 900;
+    font-size: 0.85rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* Carnival */
+  .carnival-arena {
+    position: relative;
+    height: 48vh;
+    border-radius: 28px;
+    border: 4px solid rgba(255,255,255,0.85);
+    background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0.08));
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .float-balloon {
+    position: absolute;
+    width: 74px;
+    height: 92px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: balloonRise linear forwards;
+  }
+  .balloon-label {
+    position: absolute;
+    top: 20px;
+    font-size: 1.32rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.45);
+    pointer-events: none;
+  }
+  .xylo-wrap {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 5px;
+    padding: 9px 7px;
+    background: rgba(255,255,255,0.3);
+    border: 3px solid #fff;
+    border-radius: 24px;
+  }
+  .xylo-key {
+    height: 84px;
+    border-radius: 14px;
+    border: 3px solid #fff;
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 8px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.28);
+  }
+  .xylo-key:active { transform: translateY(5px) scale(0.95); }
+
+  /* Spotlight Popup */
+  .spotlight-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 15, 38, 0.62);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 600;
+    padding: 18px;
+  }
+  .spotlight-modal.show { display: flex; animation: fadeIn 0.2s ease; }
+  .spotlight-box {
+    width: 100%;
+    max-width: 340px;
+    background: linear-gradient(165deg, #fffde7 0%, #ffe0b2 100%);
+    border: 6px solid #fff;
+    border-radius: 36px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45), 0 0 0 6px #ff9800;
+    animation: popIn 0.3s cubic-bezier(.34,1.56,.64,1);
+  }
+  .spotlight-visual {
+    width: 144px;
+    height: 144px;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: heroBounce 2s ease-in-out infinite;
+  }
+  .spotlight-visual img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid #ff5722;
+  }
+  .spotlight-box h2 { font-size: 1.85rem; font-weight: 900; color: #d81b60; }
+  .spotlight-box p { font-size: 1.06rem; font-weight: 800; color: #3e2723; margin: 6px 0 14px; }
+
+  @keyframes drift { from { transform: translateX(0); } to { transform: translateX(135vw); } }
+  @keyframes flyPath {
+    0% { transform: translate(5vw, 18vh) rotate(8deg); }
+    25% { transform: translate(42vw, 10vh) rotate(-10deg); }
+    50% { transform: translate(80vw, 22vh) rotate(12deg); }
+    75% { transform: translate(35vw, 30vh) rotate(-8deg); }
+    100% { transform: translate(5vw, 18vh) rotate(8deg); }
+  }
+  @keyframes floatSlow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+  @keyframes heroBounce { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-9px) scale(1.04); } }
+  @keyframes breatheIdle { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.03); } }
+  @keyframes walkStep { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+  @keyframes cheerJump { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-18px) scale(1.07); } }
+  @keyframes waveArmL { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-16deg); } }
+  @keyframes waveArmR { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(18deg); } }
+  @keyframes cheerArmL { 0%,100% { transform: rotate(-25deg); } 50% { transform: rotate(-75deg); } }
+  @keyframes cheerArmR { 0%,100% { transform: rotate(25deg); } 50% { transform: rotate(75deg); } }
+  @keyframes treatWiggle { 0%,100% { transform: rotate(-3deg) scale(1); } 50% { transform: rotate(4deg) scale(1.06); } }
+  @keyframes pulseGlow { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  @keyframes screenIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes popIn { from { transform: scale(0.55); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes balloonRise { from { transform: translateY(54vh) rotate(-6deg); } to { transform: translateY(-130px) rotate(8deg); } }
+</style>
+</head>
+<body>
+
+<canvas id="fx-canvas"></canvas>
+
+<!-- Living Interactive Sky, Butterflies & Garden -->
+<div class="world-bg">
+  <div class="sky-sun" onclick="toggleDayNight(event)">
+    <svg viewBox="0 0 100 100" width="78" height="78">
+      <defs>
+        <radialGradient id="sunGrad" cx="40%" cy="35%" r="60%">
+          <stop offset="0%" stop-color="#fff9c4"/>
+          <stop offset="55%" stop-color="#ffd600"/>
+          <stop offset="100%" stop-color="#ff6d00"/>
+        </radialGradient>
+      </defs>
+      <g stroke="#ffea00" stroke-width="6" stroke-linecap="round">
+        <line x1="50" y1="6" x2="50" y2="18"/><line x1="50" y1="82" x2="50" y2="94"/>
+        <line x1="6" y1="50" x2="18" y2="50"/><line x1="82" y1="50" x2="94" y2="50"/>
+        <line x1="19" y1="19" x2="28" y2="28"/><line x1="72" y1="72" x2="81" y2="81"/>
+        <line x1="81" y1="19" x2="72" y2="28"/><line x1="28" y1="72" x2="19" y2="81"/>
+      </g>
+      <circle cx="50" cy="50" r="26" fill="url(#sunGrad)" stroke="#fff" stroke-width="3"/>
+      <circle cx="42" cy="46" r="3.2" fill="#4e342e"/><circle cx="58" cy="46" r="3.2" fill="#4e342e"/>
+      <path d="M42 56 Q50 64 58 56" fill="none" stroke="#4e342e" stroke-width="3.2" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="cloud cloud-1" onclick="cloudSplash(event)">
+    <svg viewBox="0 0 160 80" width="128"><path d="M35 68 H125 A22 22 0 0 0 128 25 A32 32 0 0 0 68 15 A26 26 0 0 0 32 32 A19 19 0 0 0 35 68 Z" fill="#ffffff" stroke="#e1f5fe" stroke-width="4"/></svg>
+  </div>
+  <div class="cloud cloud-2" onclick="cloudSplash(event)">
+    <svg viewBox="0 0 160 80" width="102"><path d="M35 68 H125 A22 22 0 0 0 128 25 A32 32 0 0 0 68 15 A26 26 0 0 0 32 32 A19 19 0 0 0 35 68 Z" fill="#ffffff" stroke="#e1f5fe" stroke-width="4"/></svg>
+  </div>
+  <div class="cloud cloud-3" onclick="cloudSplash(event)">
+    <svg viewBox="0 0 160 80" width="88"><path d="M35 68 H125 A22 22 0 0 0 128 25 A32 32 0 0 0 68 15 A26 26 0 0 0 32 32 A19 19 0 0 0 35 68 Z" fill="#ffffff" stroke="#e1f5fe" stroke-width="4"/></svg>
+  </div>
+
+  <div class="butterfly" onclick="tapButterfly(event)">
+    <svg viewBox="0 0 64 64" width="44" height="44">
+      <ellipse cx="20" cy="24" rx="14" ry="11" fill="#ff4081" stroke="#fff" stroke-width="2.5"/>
+      <ellipse cx="44" cy="24" rx="14" ry="11" fill="#ff4081" stroke="#fff" stroke-width="2.5"/>
+      <ellipse cx="22" cy="40" rx="10" ry="9" fill="#ffd600" stroke="#fff" stroke-width="2.5"/>
+      <ellipse cx="42" cy="40" rx="10" ry="9" fill="#ffd600" stroke="#fff" stroke-width="2.5"/>
+      <rect x="29" y="16" width="6" height="32" rx="3" fill="#4e342e"/>
+    </svg>
+  </div>
+
+  <div class="meadow-hills">
+    <div class="hill-back"></div>
+    <div class="hill-front"></div>
+  </div>
+</div>
+
+<!-- SCREEN 1: SPLASH SCREEN -->
+<section id="screen-splash" class="screen active">
+  <div class="splash-stage" id="splash-stage"></div>
+  <div class="title-badge">
+    <h1>RAYNA WONDER ISLAND</h1>
+    <p>हमारी प्यारी रायना की जादुई दुनिया</p>
+  </div>
+  <button class="btn-3d btn-play" onclick="enterIsland()">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+    <span>चलो खेलें रायना!</span>
+  </button>
+</section>
+
+<!-- SCREEN 2: MAIN ISLAND HUB -->
+<section id="screen-hub" class="screen">
+  <div class="hud-bar">
+    <button class="hud-btn hud-sound" id="sound-toggle" onclick="toggleSound()" aria-label="Sound">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+    </button>
+    <div class="hud-title">रायना वंडर आइलैंड</div>
+    <button class="hud-btn hud-party" onclick="triggerFamilyPlaytime()" title="फ़ैमिली ब्रेक">ब्रेक</button>
+    <div class="star-pill">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="#fff"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <span id="hub-stars">0</span>
+    </div>
+  </div>
+
+  <!-- Live Companion Bar: Rayna Studying + Chhota, Mahi, Dev -->
+  <div class="companion-bar">
+    <div class="comp-left" onclick="cheerRaynaIdentity(this)">
+      <img src="assets/images/rayna.png" alt="Rayna">
+      <div class="comp-text">
+        <h4>रायना (RAYNA)</h4>
+        <p id="hub-greet-line">चलो आज नया खेल खेलते हैं!</p>
+      </div>
+    </div>
+    <div class="comp-pals">
+      <img src="assets/images/chhota.png" alt="Chhota" onclick="tapKidPal('छोटा', 'छोटा तुम्हारे साथ खेल रही है रायना!', this)">
+      <img src="assets/images/mahi.png" alt="Mahi" onclick="tapKidPal('माही', 'माही बोल रही है, शाबाश रायना!', this)">
+      <img src="assets/images/dev.png" alt="Dev" onclick="playBark(); tapKidPal('देव', 'भौ भौ! देव बोल रहा है, चलो खेलें रायना!', this)">
+    </div>
+  </div>
+
+  <div class="scroll-body">
+    <div class="island-grid">
+      <!-- 1. Name Bonding Magic -->
+      <div class="portal-card p-name" onclick="openZone('myname')">
+        <div class="portal-art">
+          <img src="assets/images/rayna.png" style="width:68px;height:68px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,0.3);">
+        </div>
+        <div>
+          <h2>मेरा नाम: रायना (RAYNA)</h2>
+          <span>अपना नाम चमकाओ • खेल-खेल में सीखो</span>
+        </div>
+      </div>
+
+      <!-- 2. ABC Forest -->
+      <div class="portal-card p-abc" onclick="openZone('abc')">
+        <div class="portal-art">
+          <svg viewBox="0 0 100 100" width="68" height="68">
+            <rect x="10" y="14" width="44" height="44" rx="12" fill="#ffeb3b" stroke="#fff" stroke-width="4" transform="rotate(-10 32 36)"/>
+            <text x="23" y="47" font-size="30" font-weight="900" fill="#d81b60">A</text>
+            <rect x="46" y="40" width="44" height="44" rx="12" fill="#ff4081" stroke="#fff" stroke-width="4" transform="rotate(8 68 62)"/>
+            <text x="58" y="73" font-size="30" font-weight="900" fill="#fff">B</text>
+          </svg>
+        </div>
+        <h2>A B C जादू</h2>
+        <span>A से Z तक</span>
+      </div>
+
+      <!-- 3. Hindi Varnamala -->
+      <div class="portal-card p-hindi" onclick="openZone('hindi')">
+        <div class="portal-art">
+          <svg viewBox="0 0 100 100" width="68" height="68">
+            <circle cx="50" cy="50" r="40" fill="#fff3e0" stroke="#fff" stroke-width="5"/>
+            <text x="50" y="65" text-anchor="middle" font-size="46" font-weight="900" fill="#e65100">अ</text>
+          </svg>
+        </div>
+        <h2>हिंदी वर्णमाला</h2>
+        <span>अ से ज्ञ तक</span>
+      </div>
+
+      <!-- 4. Numbers 1-100 -->
+      <div class="portal-card p-num" onclick="openZone('numbers')">
+        <div class="portal-art">
+          <svg viewBox="0 0 100 100" width="68" height="68">
+            <polygon points="50,8 62,36 92,38 68,58 76,88 50,72 24,88 32,58 8,38 38,36" fill="#ffeb3b" stroke="#fff" stroke-width="4"/>
+            <text x="50" y="61" text-anchor="middle" font-size="28" font-weight="900" fill="#004d40">123</text>
+          </svg>
+        </div>
+        <h2>गिनती रॉकेट</h2>
+        <span>1 से 100 तक</span>
+      </div>
+
+      <!-- 5. Jungle Safari -->
+      <div class="portal-card p-safari" onclick="openZone('safari')">
+        <div class="portal-art">
+          <svg viewBox="0 0 100 100" width="68" height="68">
+            <circle cx="50" cy="54" r="34" fill="#ff9800" stroke="#fff" stroke-width="4"/>
+            <circle cx="50" cy="54" r="24" fill="#ffe082"/>
+            <circle cx="40" cy="50" r="4" fill="#3e2723"/><circle cx="60" cy="50" r="4" fill="#3e2723"/>
+            <polygon points="50,55 45,62 55,62" fill="#d84315"/>
+          </svg>
+        </div>
+        <h2>जंगल सफ़ारी</h2>
+        <span>जानवर, फल, सब्ज़ी</span>
+      </div>
+
+      <!-- 6. Family Quiz -->
+      <div class="portal-card p-family" onclick="openZone('family')">
+        <div class="portal-art">
+          <svg viewBox="0 0 100 100" width="68" height="68">
+            <polygon points="50,10 92,46 8,46" fill="#ffeb3b" stroke="#fff" stroke-width="4"/>
+            <rect x="18" y="46" width="64" height="44" rx="8" fill="#fff3e0" stroke="#fff" stroke-width="4"/>
+            <path d="M40 90 V62 A10 10 0 0 1 60 62 V90 Z" fill="#ff5722" stroke="#fff" stroke-width="3"/>
+          </svg>
+        </div>
+        <h2>मेरा परिवार</h2>
+        <span>पहचानो कौन?</span>
+      </div>
+
+      <!-- 7. Balloon & Piano -->
+      <div class="portal-card p-game" onclick="openZone('carnival')">
+        <div class="portal-art">
+          <svg viewBox="0 0 100 100" width="68" height="68">
+            <ellipse cx="38" cy="40" rx="22" ry="27" fill="#ff4081" stroke="#fff" stroke-width="3"/>
+            <ellipse cx="64" cy="48" rx="20" ry="25" fill="#00e5ff" stroke="#fff" stroke-width="3"/>
+          </svg>
+        </div>
+        <h2>गुब्बारा मेला</h2>
+        <span>फोड़ो और बजाओ</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 3: DYNAMIC LEARNING ZONE -->
+<section id="screen-zone" class="screen">
+  <div class="hud-bar">
+    <button class="hud-btn hud-home" onclick="goHub()" aria-label="Home">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    </button>
+    <div class="hud-title" id="zone-title">ज़ोन</div>
+    <button class="hud-btn hud-party" onclick="triggerCaretakingBreak()" title="केयर ब्रेक">जूस</button>
+    <div class="star-pill">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="#fff"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <span id="zone-stars">0</span>
+    </div>
+  </div>
+  <div id="zone-tabs" class="tabs-row" style="display:none;"></div>
+  <div id="zone-content" class="scroll-body"></div>
+</section>
+
+<!-- AUTOMATIC CARETAKING BREAK OVERLAY (Elders Walk Out with 1 Changing Treat!) -->
+<div class="overlay-stage" id="care-overlay">
+  <div class="speech-cloud" id="care-speech">देखो घर से कौन आ रहा है!</div>
+  <div class="care-scene">
+    <div class="mini-house">
+      <div class="mh-roof"></div>
+      <div class="mh-wall">
+        <div class="mh-door-frame" id="care-door">
+          <div class="mh-door-leaf"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rayna on Left Studying/Waiting -->
+    <div class="rayna-receiver" id="care-rayna-slot"></div>
+
+    <!-- Walking Elder + Changing Treat -->
+    <div class="elder-actor" id="elder-actor">
+      <div class="treat-item-btn" id="care-treat-btn" onclick="consumeCareTreat()">
+        <div class="treat-art" id="care-treat-art"></div>
+        <div class="treat-lbl" id="care-treat-lbl">जूस</div>
+      </div>
+      <div id="care-elder-slot"></div>
+    </div>
+  </div>
+  <button class="btn-3d btn-gold" id="care-skip-btn" onclick="endCaretakingBreak()">आगे खेलें</button>
+</div>
+
+<!-- 5-MINUTE FULL FAMILY PLAYTIME BREAK OVERLAY (Rayna Walks to Door & Brings Everyone Out!) -->
+<div class="overlay-stage" id="party-overlay">
+  <div class="speech-cloud" id="party-speech">ब्रेक टाइम! रायना सबको घर से बुलाने जा रही है!</div>
+  <div class="party-lawn">
+    <div class="mini-house" style="bottom: 185px; transform: translateX(-50%) scale(0.86);">
+      <div class="mh-roof"></div>
+      <div class="mh-wall">
+        <div class="mh-door-frame" id="party-door">
+          <div class="mh-door-leaf"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bouncing Rainbow Ball to Play with Family -->
+    <div class="party-ball" id="party-ball" style="display:none;" onclick="kickPartyBall()">
+      <svg viewBox="0 0 100 100" width="64" height="64">
+        <circle cx="50" cy="50" r="42" fill="#29b6f6" stroke="#fff" stroke-width="5"/>
+        <path d="M14 36 Q50 58 86 36" stroke="#ffeb3b" stroke-width="9" fill="none"/>
+        <path d="M14 64 Q50 42 86 64" stroke="#ff4081" stroke-width="9" fill="none"/>
+        <circle cx="50" cy="50" r="12" fill="#fff"/>
+      </svg>
+    </div>
+
+    <!-- All Family Members Come Out Together -->
+    <div class="party-crowd" id="party-crowd"></div>
+
+    <!-- Rayna Walking to Door then Playing -->
+    <div class="party-rayna-walker" id="party-rayna-walker"></div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:12px;z-index:25;">
+    <div class="party-timer-pill" id="party-timer-lbl">01:30</div>
+    <button class="btn-3d btn-pink" onclick="endFamilyPlaytime()">वापस पढ़ाई पर चलें</button>
+  </div>
+</div>
+
+<!-- SPOTLIGHT MODAL -->
+<div class="spotlight-modal" id="spotlight" onclick="closeSpotlight()">
+  <div class="spotlight-box" onclick="event.stopPropagation()">
+    <div class="spotlight-visual" id="sp-visual"></div>
+    <h2 id="sp-title"></h2>
+    <p id="sp-sub"></p>
+    <button class="btn-3d btn-play" style="padding:11px 28px;font-size:1.08rem;" onclick="closeSpotlight()">शाबाश रायना!</button>
+  </div>
+</div>
+
+<script>
+/* =========================================
+   1. AUDIO, SPEECH & TIME-OF-DAY GREETING
+========================================= */
+let audioCtx = null;
+let soundOn = true;
+let stars = 0;
+
+function initAudio() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playTone(freq, dur = 0.18, type = 'sine', vol = 0.22) {
+  if (!soundOn) return;
+  initAudio();
+  if (!audioCtx) return;
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  g.gain.setValueAtTime(vol, audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+  o.connect(g);
+  g.connect(audioCtx.destination);
+  o.start();
+  o.stop(audioCtx.currentTime + dur);
+}
+
+function playPop() { playTone(520, 0.11, 'triangle', 0.25); setTimeout(() => playTone(880, 0.1, 'sine', 0.2), 45); }
+function playWin() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.22, 'triangle', 0.24), i * 90)); }
+function playBark() { playTone(340, 0.09, 'sawtooth', 0.18); setTimeout(() => playTone(260, 0.12, 'sawtooth', 0.16), 95); }
+function playGulp() { [420, 560, 470, 690, 950].forEach((f, i) => setTimeout(() => playTone(f, 0.11, 'triangle', 0.22), i * 80)); }
+function playKnock() { playTone(180, 0.08, 'square', 0.16); setTimeout(() => playTone(180, 0.08, 'square', 0.16), 170); }
+function playSplash() { [740, 620, 880, 980].forEach((f, i) => setTimeout(() => playTone(f, 0.1, 'sine', 0.16), i * 55)); }
+
+function speakNow(text, lang = 'hi-IN') {
+  if (!soundOn || !('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
+    u.rate = 0.9;
+    u.pitch = 1.15;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+/* Time-appropriate warm greeting for a toddler (NO Namaste!) */
+function getTimeGreeting() {
+  const hr = new Date().getHours();
+  if (hr >= 5 && hr < 12) return 'गुड मॉर्निंग मेरी प्यारी रायना';
+  if (hr >= 12 && hr < 17) return 'गुड आफ्टरनून मेरी लाडो रायना';
+  if (hr >= 17 && hr < 20) return 'गुड इवनिंग प्यारी रायना';
+  return 'गुड नाइट से पहले प्यारी रायना';
+}
+
+function addStar(n = 1) {
+  stars += n;
+  document.getElementById('hub-stars').textContent = stars;
+  document.getElementById('zone-stars').textContent = stars;
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById('sound-toggle').style.opacity = soundOn ? '1' : '0.48';
+  if (soundOn) playPop();
+}
+
+/* =========================================
+   2. PARTICLE & TOUCH-ANYWHERE ENGINE
+========================================= */
+const canvas = document.getElementById('fx-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+const palette = ['#ff1744','#ffea00','#00e676','#00b0ff','#d500f9','#ff9100','#ffffff'];
+
+function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function spawnBurst(x, y, count = 16) {
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+    const speed = 2.5 + Math.random() * 6.5;
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 1.5,
+      size: 5 + Math.random() * 7,
+      color: palette[Math.floor(Math.random() * palette.length)],
+      life: 1,
+      shape: i % 2 === 0 ? 'star' : 'circle'
+    });
+  }
+}
+
+function burstAtEl(el, count = 20) {
+  const r = el.getBoundingClientRect();
+  spawnBurst(r.left + r.width / 2, r.top + r.height / 2, count);
+}
+
+function drawStarShape(x, y, r, color, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  for (let i = 0; i < 5; i++) {
+    const a = (i * 4 * Math.PI) / 5 - Math.PI / 2;
+    const px = x + Math.cos(a) * r;
+    const py = y + Math.sin(a) * r;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function fxLoop() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.16;
+    p.life -= 0.024;
+    if (p.life <= 0) { particles.splice(i, 1); continue; }
+    if (p.shape === 'star') drawStarShape(p.x, p.y, p.size, p.color, p.life);
+    else {
+      ctx.save();
+      ctx.globalAlpha = p.life;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+  requestAnimationFrame(fxLoop);
+}
+fxLoop();
+
+document.addEventListener('pointerdown', (e) => {
+  spawnBurst(e.clientX, e.clientY, 10);
+  if (e.target === document.body || e.target.classList.contains('world-bg')) {
+    playTone(660 + Math.random() * 280, 0.1, 'sine', 0.14);
+  }
+});
+
+let isNight = false;
+function toggleDayNight(e) {
+  e.stopPropagation();
+  isNight = !isNight;
+  document.body.classList.toggle('night-mode', isNight);
+  playWin();
+  spawnBurst(e.clientX, e.clientY, 26);
+  speakNow(isNight ? 'अरे वाह रायना! रात हो गई, तारे चमक गए!' : 'गुड मॉर्निंग रायना! सूरज निकल आया!', 'hi-IN');
+}
+function cloudSplash(e) {
+  e.stopPropagation();
+  playSplash();
+  spawnBurst(e.clientX, e.clientY, 22);
+  speakNow('छम छम बारिश आई रायना!', 'hi-IN');
+}
+function tapButterfly(e) {
+  e.stopPropagation();
+  playWin();
+  spawnBurst(e.clientX, e.clientY, 24);
+  addStar(1);
+  speakNow('तितली रानी उड़ चली रायना!', 'hi-IN');
+}
+
+/* =========================================
+   3. 3D-SHADED CHARACTER RIG BUILDER
+========================================= */
+function buildCharRig(img, label, outfitColor = '#ff4081', ringColor = '#ffd600', animClass = 'idle', withCrown = false) {
+  const crownSvg = withCrown ? `<svg class="char-crown" viewBox="0 0 60 36"><polygon points="6,32 10,8 22,20 30,4 38,20 50,8 54,32" fill="#ffd600" stroke="#fff" stroke-width="3"/><circle cx="30" cy="18" r="3.5" fill="#ff1744"/></svg>` : '';
+  return `
+    <div class="char-rig ${animClass}" style="--ring:${ringColor};">
+      <div class="char-head-wrap">
+        ${crownSvg}
+        <img src="${img}" alt="${label}" class="char-head">
+      </div>
+      <svg class="char-body-svg" viewBox="0 0 80 68">
+        <defs>
+          <linearGradient id="g_${label.replace(/\s/g,'')}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${outfitColor}"/>
+            <stop offset="100%" stop-color="#311b92"/>
+          </linearGradient>
+        </defs>
+        <g class="char-arm-l">
+          <path d="M24 16 Q8 24 12 38" stroke="#ffcc80" stroke-width="9" stroke-linecap="round" fill="none"/>
+        </g>
+        <g class="char-arm-r">
+          <path d="M56 16 Q72 24 68 38" stroke="#ffcc80" stroke-width="9" stroke-linecap="round" fill="none"/>
+        </g>
+        <path d="M24 12 H56 L62 48 Q40 54 18 48 Z" fill="${outfitColor}" stroke="#fff" stroke-width="3"/>
+        <rect x="26" y="48" width="10" height="16" rx="5" fill="#37474f"/>
+        <rect x="44" y="48" width="10" height="16" rx="5" fill="#37474f"/>
+      </svg>
+      <div class="char-tag">${label}</div>
+    </div>
+  `;
+}
+
+/* =========================================
+   4. FAMILY ROLES (ELDERS vs KIDS) & TREATS
+========================================= */
+/* ONLY Elders walk out during Caretaking Break! Rayna, Chhota, Mahi & Dev are Kids/Pet! */
+const ELDERS = [
+  { id: 'mamma', name: 'मम्मा', img: 'assets/images/mamma.png', verb: 'लाई हैं', color: '#e91e63', line: 'मम्मा तुम्हारे लिए' },
+  { id: 'daddy', name: 'डैडी', img: 'assets/images/daddy.png', verb: 'लाए हैं', color: '#1e88e5', line: 'डैडी तुम्हारे लिए' },
+  { id: 'dada', name: 'दादा जी', img: 'assets/images/dada.png', verb: 'लाए हैं', color: '#8d6e63', line: 'दादा जी तुम्हारे लिए' },
+  { id: 'dadi', name: 'दादी जी', img: 'assets/images/dadi.png', verb: 'लाई हैं', color: '#ab47bc', line: 'दादी जी तुम्हारे लिए' },
+  { id: 'chhoti_mummy', name: 'छोटी मम्मी', img: 'assets/images/chhoti_mummy.png', verb: 'लाई हैं', color: '#00acc1', line: 'छोटी मम्मी तुम्हारे लिए' },
+  { id: 'chhoti_bua', name: 'छोटी बुआ', img: 'assets/images/chhoti_bua.png', verb: 'लाई हैं', color: '#ff7043', line: 'छोटी बुआ तुम्हारे लिए' }
+];
+
+const ALL_FAMILY = [
+  { id: 'rayna', name: 'रायना', img: 'assets/images/rayna.png', line: 'ये तो हमारी प्यारी बिटिया रायना है!' },
+  { id: 'mamma', name: 'मम्मा', img: 'assets/images/mamma.png', line: 'प्यारी मम्मा, रायना की सबसे अच्छी दोस्त!' },
+  { id: 'daddy', name: 'डैडी', img: 'assets/images/daddy.png', line: 'सुपरहीरो डैडी!' },
+  { id: 'dada', name: 'दादा जी', img: 'assets/images/dada.png', line: 'प्यारे दादा जी!' },
+  { id: 'dadi', name: 'दादी जी', img: 'assets/images/dadi.png', line: 'प्यारी दादी जी!' },
+  { id: 'chhoti_mummy', name: 'छोटी मम्मी', img: 'assets/images/chhoti_mummy.png', line: 'प्यारी छोटी मम्मी!' },
+  { id: 'chhoti_bua', name: 'छोटी बुआ', img: 'assets/images/chhoti_bua.png', line: 'प्यारी छोटी बुआ जी!' },
+  { id: 'chhota', name: 'छोटा', img: 'assets/images/chhota.png', line: 'क्यूट छोटी बहन छोटा!' },
+  { id: 'mahi', name: 'माही', img: 'assets/images/mahi.png', line: 'प्यारी माही!' },
+  { id: 'dev', name: 'देव', img: 'assets/images/dev.png', line: 'भौ भौ! प्यारा देव!' }
+];
+
+const TREATS = [
+  {
+    id: 'juice', name: 'ठंडा जूस', action: 'पी लो', done: 'गट गट गट! वाह रायना, जूस बहुत मीठा था! शाबाश!',
+    svg: `<svg viewBox="0 0 100 100"><path d="M58 10 L50 38" stroke="#ff1744" stroke-width="6" stroke-linecap="round"/><path d="M26 30 H74 L66 88 H34 Z" fill="#ff9100" stroke="#fff" stroke-width="4"/><path d="M30 44 H70 L66 84 H34 Z" fill="#ff6d00"/><circle cx="70" cy="30" r="12" fill="#ffd600" stroke="#ff6d00" stroke-width="3"/></svg>`
+  },
+  {
+    id: 'milk', name: 'ताज़ा दूध', action: 'पी लो', done: 'गट गट गट! दूध पीने से रायना सुपर स्ट्रांग बन गई! शाबाश!',
+    svg: `<svg viewBox="0 0 100 100"><path d="M26 26 H74 L68 88 H32 Z" fill="#e1f5fe" stroke="#0288d1" stroke-width="4"/><path d="M30 36 H70 L66 84 H34 Z" fill="#ffffff"/><ellipse cx="50" cy="36" rx="20" ry="5" fill="#b3e5fc"/><circle cx="44" cy="58" r="3" fill="#0288d1"/><circle cx="56" cy="58" r="3" fill="#0288d1"/><path d="M44 68 Q50 74 56 68" stroke="#0288d1" stroke-width="3" fill="none"/></svg>`
+  },
+  {
+    id: 'water', name: 'ठंडा पानी', action: 'पी लो', done: 'आहा! ठंडा पानी पीकर रायना को मज़ा आ गया! शाबाश!',
+    svg: `<svg viewBox="0 0 100 100"><path d="M28 24 H72 L66 88 H34 Z" fill="#b3e5fc" stroke="#fff" stroke-width="4"/><path d="M32 42 Q50 34 68 42 L65 84 H35 Z" fill="#29b6f6"/><circle cx="44" cy="60" r="4" fill="#fff" opacity="0.7"/><circle cx="56" cy="70" r="3" fill="#fff" opacity="0.7"/></svg>`
+  },
+  {
+    id: 'laddu', name: 'मीठा लड्डू', action: 'खा लो', done: 'यम्मी! मीठा लड्डू खा लिया रायना ने! बहुत बढ़िया!',
+    svg: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="78" rx="38" ry="12" fill="#ef5350" stroke="#fff" stroke-width="3"/><circle cx="50" cy="52" r="26" fill="#ff9800" stroke="#ffe082" stroke-width="4"/><circle cx="42" cy="44" r="3" fill="#fff59d"/><circle cx="58" cy="48" r="3" fill="#fff59d"/><ellipse cx="50" cy="30" rx="7" ry="4" fill="#00c853"/></svg>`
+  },
+  {
+    id: 'mango', name: 'मीठा आम', action: 'खा लो', done: 'आहा! रसीला आम खा लिया रायना ने! शाबाश!',
+    svg: `<svg viewBox="0 0 100 100"><path d="M46 20 C72 22 84 46 72 72 C62 88 34 88 26 70 C18 50 28 20 46 20 Z" fill="#ffb300" stroke="#fff" stroke-width="4"/><ellipse cx="60" cy="18" rx="12" ry="5" fill="#43a047" transform="rotate(18 60 18)"/></svg>`
+  },
+  {
+    id: 'apple', name: 'लाल सेब', action: 'खा लो', done: 'कड़-कड़! लाल सेब खाकर रायना की सेहत बन गई!',
+    svg: `<svg viewBox="0 0 100 100"><path d="M50 26 C30 20 16 38 22 64 C28 84 42 88 50 82 C58 88 72 84 78 64 C84 38 70 20 50 26 Z" fill="#ff1744" stroke="#fff" stroke-width="3"/><path d="M50 26 Q54 12 66 14" stroke="#5d4037" stroke-width="5" fill="none"/><ellipse cx="62" cy="18" rx="10" ry="5" fill="#00e676" transform="rotate(-20 62 18)"/></svg>`
+  }
+];
+
+/* =========================================
+   5. AUTOMATIC CARETAKING BREAK + 5-MINUTE FAMILY PLAYTIME BREAK
+========================================= */
+let learnTapsSinceCare = 0;
+let elderIdx = 0;
+let treatIdx = 0;
+let activeCareTreat = null;
+let careBusy = false;
+
+let fiveMinInterval = null;
+let partyCountdown = null;
+let partySecondsLeft = 90;
+
+function startFiveMinuteScheduler() {
+  if (fiveMinInterval) clearInterval(fiveMinInterval);
+  // Every 5 minutes (300,000 ms), Rayna automatically walks to the house door & brings ALL family out!
+  fiveMinInterval = setInterval(() => {
+    const careOpen = document.getElementById('care-overlay').classList.contains('show');
+    const partyOpen = document.getElementById('party-overlay').classList.contains('show');
+    const splashOpen = document.getElementById('screen-splash').classList.contains('active');
+    if (!careOpen && !partyOpen && !splashOpen) {
+      triggerFamilyPlaytime();
+    }
+  }, 300000);
+}
+
+function recordLearningAction() {
+  learnTapsSinceCare++;
+  if (learnTapsSinceCare >= 5) {
+    learnTapsSinceCare = 0;
+    setTimeout(() => {
+      if (!document.getElementById('party-overlay').classList.contains('show')) {
+        triggerCaretakingBreak();
+      }
+    }, 900);
+  }
+}
+
+/* --- AUTOMATIC CARETAKING BREAK --- */
+function triggerCaretakingBreak() {
+  if (careBusy) return;
+  careBusy = true;
+  closeSpotlight();
+
+  const elder = ELDERS[elderIdx % ELDERS.length];
+  elderIdx++;
+  const treat = TREATS[treatIdx % TREATS.length];
+  treatIdx++;
+  activeCareTreat = treat;
+
+  const overlay = document.getElementById('care-overlay');
+  const door = document.getElementById('care-door');
+  const actor = document.getElementById('elder-actor');
+  const treatBtn = document.getElementById('care-treat-btn');
+  const speech = document.getElementById('care-speech');
+
+  door.classList.remove('open');
+  actor.classList.remove('arrived', 'leaving');
+  treatBtn.classList.remove('flying', 'finished');
+
+  document.getElementById('care-rayna-slot').innerHTML = buildCharRig('assets/images/rayna.png', 'रायना', '#ff4081', '#ffd600', 'idle', true);
+  document.getElementById('care-elder-slot').innerHTML = buildCharRig(elder.img, elder.name, elder.color, '#fff', 'walking', false);
+  document.getElementById('care-treat-art').innerHTML = treat.svg;
+  document.getElementById('care-treat-lbl').textContent = treat.name;
+
+  const greet = getTimeGreeting();
+  speech.textContent = `देखो, ${elder.name} बाहर आ रहे हैं...`;
+  overlay.classList.add('show');
+
+  // Step 1: Door opens automatically
+  setTimeout(() => {
+    playPop();
+    door.classList.add('open');
+  }, 350);
+
+  // Step 2: Elder walks out toward Rayna with ONE surprise treat
+  setTimeout(() => {
+    actor.classList.add('arrived');
+    burstAtEl(actor, 24);
+    playWin();
+    const line = `${greet}! देखो ${elder.line} ${treat.name} ${elder.verb}! जल्दी से ${treat.action}!`;
+    speech.textContent = line;
+    speakNow(line, 'hi-IN');
+  }, 850);
+}
+
+function consumeCareTreat() {
+  if (!activeCareTreat) return;
+  const treatBtn = document.getElementById('care-treat-btn');
+  if (treatBtn.classList.contains('flying') || treatBtn.classList.contains('finished')) return;
+
+  playGulp();
+  treatBtn.classList.add('flying');
+  burstAtEl(treatBtn, 32);
+  addStar(5);
+
+  // Rayna cheers & jumps!
+  const raynaRig = document.querySelector('#care-rayna-slot .char-rig');
+  if (raynaRig) { raynaRig.classList.remove('idle'); raynaRig.classList.add('cheering'); }
+
+  document.getElementById('care-speech').textContent = activeCareTreat.done;
+  speakNow(activeCareTreat.done, 'hi-IN');
+
+  setTimeout(() => {
+    treatBtn.classList.add('finished');
+    playWin();
+  }, 650);
+
+  // Elder waves Bye-Bye and walks back inside!
+  setTimeout(() => {
+    const actor = document.getElementById('elder-actor');
+    actor.classList.remove('arrived');
+    actor.classList.add('leaving');
+    document.getElementById('care-speech').textContent = 'शाबाश रायना! अब फिर से मज़े से खेलो!';
+    setTimeout(() => {
+      document.getElementById('care-door').classList.remove('open');
+      setTimeout(() => endCaretakingBreak(), 700);
+    }, 650);
+  }, 2400);
+}
+
+function endCaretakingBreak() {
+  document.getElementById('care-overlay').classList.remove('show');
+  careBusy = false;
+}
+
+/* --- 5-MINUTE FULL FAMILY PLAYTIME BREAK --- */
+function triggerFamilyPlaytime() {
+  closeSpotlight();
+  endCaretakingBreak();
+  stopCarnival();
+
+  const overlay = document.getElementById('party-overlay');
+  const door = document.getElementById('party-door');
+  const walker = document.getElementById('party-rayna-walker');
+  const crowd = document.getElementById('party-crowd');
+  const ball = document.getElementById('party-ball');
+  const speech = document.getElementById('party-speech');
+
+  door.classList.remove('open');
+  walker.classList.remove('at-door', 'playing');
+  crowd.classList.remove('out');
+  ball.style.display = 'none';
+
+  walker.innerHTML = buildCharRig('assets/images/rayna.png', 'रायना', '#ff4081', '#ffd600', 'walking', true);
+
+  // Populate all other 9 family members ready to come out
+  crowd.innerHTML = '';
+  ALL_FAMILY.filter(m => m.id !== 'rayna').forEach(m => {
+    const cell = document.createElement('div');
+    cell.className = 'party-member-cell';
+    cell.innerHTML = `<img src="${m.img}" alt="${m.name}"><span>${m.name}</span>`;
+    cell.onclick = () => {
+      if (m.id === 'dev') playBark(); else playWin();
+      burstAtEl(cell, 24);
+      addStar(2);
+      const cheer = `${m.name} बोल रहे हैं, शाबाश मेरी प्यारी रायना! चलो खेलें!`;
+      speech.textContent = cheer;
+      speakNow(cheer, 'hi-IN');
+    };
+    crowd.appendChild(cell);
+  });
+
+  speech.textContent = '5 मिनट का फ़ैमिली ब्रेक! रायना सबको बुलाने घर जा रही है...';
+  overlay.classList.add('show');
+  speakNow('ब्रेक टाइम हो गया! देखो रायना सबको घर से बुलाने जा रही है!', 'hi-IN');
+
+  // Step 1: Rayna walks to the door
+  setTimeout(() => {
+    walker.classList.add('at-door');
+  }, 350);
+
+  // Step 2: Rayna knocks & calls everyone
+  setTimeout(() => {
+    playKnock();
+    speech.textContent = 'खट-खट! मम्मा, डैडी, दादा, दादी, सब बाहर आओ! रायना के साथ खेलो!';
+    speakNow('मम्मा, डैडी, दादा, दादी, सब बाहर आओ! चलो रायना के साथ खेलें!', 'hi-IN');
+  }, 1500);
+
+  // Step 3: Door swings open & ALL family members rush out to play!
+  setTimeout(() => {
+    door.classList.add('open');
+    playWin();
+    walker.classList.remove('at-door');
+    walker.classList.add('playing');
+    walker.innerHTML = buildCharRig('assets/images/rayna.png', 'रायना', '#ff4081', '#ffd600', 'cheering', true);
+    crowd.classList.add('out');
+    ball.style.display = 'block';
+    spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 42);
+    speech.textContent = 'हुर्रे! पूरा परिवार बाहर आ गया! गेंद और सबको छूकर खेलो रायना!';
+  }, 2800);
+
+  // 90-second (1.5 minute) Playtime Countdown
+  partySecondsLeft = 90;
+  updatePartyTimer();
+  if (partyCountdown) clearInterval(partyCountdown);
+  partyCountdown = setInterval(() => {
+    partySecondsLeft--;
+    updatePartyTimer();
+    if (partySecondsLeft <= 0) {
+      endFamilyPlaytime();
+    }
+  }, 1000);
+}
+
+function updatePartyTimer() {
+  const m = String(Math.floor(partySecondsLeft / 60)).padStart(2, '0');
+  const s = String(partySecondsLeft % 60).padStart(2, '0');
+  document.getElementById('party-timer-lbl').textContent = `${m}:${s}`;
+}
+
+function kickPartyBall() {
+  const ball = document.getElementById('party-ball');
+  playPop();
+  burstAtEl(ball, 26);
+  addStar(3);
+  ball.style.left = (10 + Math.random() * 72) + '%';
+  ball.style.top = (18 + Math.random() * 44) + '%';
+  ball.style.transform = `rotate(${Math.floor(Math.random() * 360)}deg) scale(1.15)`;
+  const cheers = ['शाबाश रायना! क्या किक मारी!', 'वाह रायना! गेंद उड़ गई!', 'हुर्रे! सब ताली बजाओ रायना के लिए!'];
+  const c = cheers[Math.floor(Math.random() * cheers.length)];
+  document.getElementById('party-speech').textContent = c;
+  speakNow(c, 'hi-IN');
+}
+
+function endFamilyPlaytime() {
+  if (partyCountdown) { clearInterval(partyCountdown); partyCountdown = null; }
+  document.getElementById('party-overlay').classList.remove('show');
+  playPop();
+  speakNow('बहुत मज़ा आया! अब फिर से खेलते और सीखते हैं रायना!', 'hi-IN');
+}
+
+/* =========================================
+   6. EDUCATIONAL DATA BANKS
+========================================= */
+const ABC_LIST = [
+  ['A','Apple','सेब'],['B','Ball','गेंद'],['C','Cat','बिल्ली'],['D','Dog','कुत्ता'],
+  ['E','Elephant','हाथी'],['F','Fish','मछली'],['G','Grapes','अंगूर'],['H','House','घर'],
+  ['I','Ice Cream','आइसक्रीम'],['J','Jug','जग'],['K','Kite','पतंग'],['L','Lion','शेर'],
+  ['M','Mango','आम'],['N','Nest','घोंसला'],['O','Orange','संतरा'],['P','Parrot','तोता'],
+  ['Q','Queen','रानी'],['R','Rabbit','खरगोश'],['S','Sun','सूरज'],['T','Tiger','बाघ'],
+  ['U','Umbrella','छाता'],['V','Van','गाड़ी'],['W','Watch','घड़ी'],['X','Xylophone','बाजा'],
+  ['Y','Yak','याक'],['Z','Zebra','ज़ेबरा']
+];
+
+const HINDI_SWAR = [
+  ['अ','अनार'],['आ','आम'],['इ','इमली'],['ई','ईख'],['उ','उल्लू'],['ऊ','ऊन'],
+  ['ऋ','ऋषि'],['ए','एड़ी'],['ऐ','ऐनक'],['ओ','ओखली'],['औ','औरत'],['अं','अंगूर'],['अः','प्रातः']
+];
+const HINDI_VYANJAN = [
+  ['क','कबूतर'],['ख','खरगोश'],['ग','गमला'],['घ','घर'],['ङ','अंग'],
+  ['च','चम्मच'],['छ','छाता'],['ज','जहाज़'],['झ','झंडा'],['ञ','खाली'],
+  ['ट','टमाटर'],['ठ','ठेला'],['ड','डमरू'],['ढ','ढोलक'],['ण','बाण'],
+  ['त','तरबूज़'],['थ','थर्मस'],['द','दवात'],['ध','धनुष'],['न','नल'],
+  ['प','पतंग'],['फ','फल'],['ब','बतख'],['भ','भालू'],['म','मछली'],
+  ['य','यज्ञ'],['र','रथ'],['ल','लट्टू'],['व','वन'],['श','शलगम'],
+  ['ष','षट्कोण'],['स','सपेरा'],['ह','हाथी'],['क्ष','क्षत्रिय'],['त्र','त्रिशूल'],['ज्ञ','ज्ञानी']
+];
+
+const TILE_GRADIENTS = [
+  'linear-gradient(160deg,#ff512f,#dd2476)',
+  'linear-gradient(160deg,#00c6ff,#0072ff)',
+  'linear-gradient(160deg,#f7971e,#ff5252)',
+  'linear-gradient(160deg,#56ab2f,#11998e)',
+  'linear-gradient(160deg,#c471ed,#6a11cb)',
+  'linear-gradient(160deg,#ff6a00,#ee0979)'
+];
+
+function safariSvg(key) {
+  const map = {
+    lion: `<svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="38" fill="#e65100"/><circle cx="50" cy="52" r="26" fill="#ffd54f"/><circle cx="39" cy="48" r="4" fill="#3e2723"/><circle cx="61" cy="48" r="4" fill="#3e2723"/><polygon points="50,54 44,61 56,61" fill="#bf360c"/><path d="M42 66 Q50 72 58 66" stroke="#3e2723" stroke-width="3" fill="none"/></svg>`,
+    elephant: `<svg viewBox="0 0 100 100"><ellipse cx="22" cy="52" rx="18" ry="26" fill="#90a4ae"/><ellipse cx="78" cy="52" rx="18" ry="26" fill="#90a4ae"/><circle cx="50" cy="48" r="26" fill="#b0bec5"/><path d="M50 56 Q50 86 64 84" stroke="#90a4ae" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="40" cy="44" r="3.5" fill="#263238"/><circle cx="60" cy="44" r="3.5" fill="#263238"/></svg>`,
+    cat: `<svg viewBox="0 0 100 100"><polygon points="22,42 30,14 48,32" fill="#ffb74d"/><polygon points="78,42 70,14 52,32" fill="#ffb74d"/><circle cx="50" cy="56" r="28" fill="#ffcc80"/><circle cx="40" cy="52" r="4" fill="#212121"/><circle cx="60" cy="52" r="4" fill="#212121"/><polygon points="50,58 46,63 54,63" fill="#ff4081"/></svg>`,
+    cow: `<svg viewBox="0 0 100 100"><ellipse cx="22" cy="36" rx="12" ry="8" fill="#4e342e"/><ellipse cx="78" cy="36" rx="12" ry="8" fill="#4e342e"/><rect x="24" y="26" width="52" height="54" rx="22" fill="#fff"/><ellipse cx="50" cy="68" rx="22" ry="14" fill="#ffab91"/><circle cx="40" cy="44" r="4" fill="#212121"/><circle cx="60" cy="44" r="4" fill="#212121"/></svg>`,
+    rabbit: `<svg viewBox="0 0 100 100"><ellipse cx="38" cy="26" rx="9" ry="22" fill="#fff"/><ellipse cx="62" cy="26" rx="9" ry="22" fill="#fff"/><ellipse cx="38" cy="26" rx="4" ry="15" fill="#f48fb1"/><ellipse cx="62" cy="26" rx="4" ry="15" fill="#f48fb1"/><circle cx="50" cy="62" r="26" fill="#fff"/><circle cx="41" cy="58" r="3.5" fill="#212121"/><circle cx="59" cy="58" r="3.5" fill="#212121"/></svg>`,
+    fish: `<svg viewBox="0 0 100 100"><polygon points="72,50 94,30 94,70" fill="#ff7043"/><ellipse cx="46" cy="50" rx="32" ry="22" fill="#29b6f6" stroke="#fff" stroke-width="3"/><circle cx="28" cy="44" r="4.5" fill="#fff"/><circle cx="27" cy="44" r="2.2" fill="#000"/></svg>`,
+    apple: TREATS[5].svg,
+    mango: TREATS[4].svg,
+    banana: `<svg viewBox="0 0 100 100"><path d="M22 64 C36 86 76 76 82 28 C72 56 46 66 22 64 Z" fill="#ffeb3b" stroke="#f57f17" stroke-width="4"/></svg>`,
+    grapes: `<svg viewBox="0 0 100 100"><circle cx="38" cy="38" r="11" fill="#8e24aa"/><circle cx="62" cy="38" r="11" fill="#9c27b0"/><circle cx="50" cy="44" r="11" fill="#ab47bc"/><circle cx="42" cy="58" r="11" fill="#8e24aa"/><circle cx="58" cy="58" r="11" fill="#9c27b0"/><circle cx="50" cy="74" r="11" fill="#7b1fa2"/></svg>`,
+    watermelon: `<svg viewBox="0 0 100 100"><path d="M12 52 A38 38 0 0 0 88 52 Z" fill="#2e7d32"/><path d="M18 52 A32 32 0 0 0 82 52 Z" fill="#ff1744"/><circle cx="38" cy="62" r="2.8" fill="#212121"/><circle cx="50" cy="68" r="2.8" fill="#212121"/><circle cx="62" cy="62" r="2.8" fill="#212121"/></svg>`,
+    orange: `<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="32" fill="#ff6d00" stroke="#fff" stroke-width="3"/><ellipse cx="62" cy="22" rx="11" ry="5" fill="#00c853" transform="rotate(-18 62 22)"/></svg>`,
+    tomato: `<svg viewBox="0 0 100 100"><circle cx="50" cy="56" r="30" fill="#e53935" stroke="#fff" stroke-width="3"/><polygon points="50,20 56,30 68,26 58,36 42,36 32,26 44,30" fill="#43a047"/></svg>`,
+    carrot: `<svg viewBox="0 0 100 100"><polygon points="28,34 72,34 50,90" fill="#ff6d00" stroke="#fff" stroke-width="3"/><path d="M50 34 L38 14 M50 34 L50 10 M50 34 L62 14" stroke="#00c853" stroke-width="6" stroke-linecap="round"/></svg>`,
+    brinjal: `<svg viewBox="0 0 100 100"><path d="M50 26 C68 28 76 62 66 80 C56 92 34 90 30 74 C26 56 36 26 50 26 Z" fill="#6a1b9a" stroke="#fff" stroke-width="3"/><path d="M40 30 Q50 18 60 30 L50 16 Z" fill="#43a047"/></svg>`,
+    potato: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="54" rx="34" ry="26" fill="#d7a86e" stroke="#fff" stroke-width="3"/></svg>`,
+    peas: `<svg viewBox="0 0 100 100"><path d="M16 64 Q50 92 84 36 Q50 20 16 64 Z" fill="#2e7d32" stroke="#fff" stroke-width="3"/><circle cx="36" cy="58" r="9" fill="#76ff03"/><circle cx="52" cy="54" r="9" fill="#76ff03"/><circle cx="66" cy="46" r="8" fill="#76ff03"/></svg>`,
+    corn: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="48" rx="18" ry="34" fill="#ffd600" stroke="#fff" stroke-width="3"/><path d="M32 52 Q26 84 50 86 Q74 84 68 52 Q50 70 32 52 Z" fill="#43a047"/></svg>`
+  };
+  return map[key] || map.apple;
+}
+
+const SAFARI = {
+  animals: [
+    { key: 'lion', hi: 'शेर', en: 'Lion', bg: 'linear-gradient(160deg,#ff9800,#e65100)' },
+    { key: 'elephant', hi: 'हाथी', en: 'Elephant', bg: 'linear-gradient(160deg,#4fc3f7,#0277bd)' },
+    { key: 'cat', hi: 'बिल्ली', en: 'Cat', bg: 'linear-gradient(160deg,#ff80ab,#c2185b)' },
+    { key: 'cow', hi: 'गाय', en: 'Cow', bg: 'linear-gradient(160deg,#81c784,#2e7d32)' },
+    { key: 'rabbit', hi: 'खरगोश', en: 'Rabbit', bg: 'linear-gradient(160deg,#ba68c8,#6a1b9a)' },
+    { key: 'fish', hi: 'मछली', en: 'Fish', bg: 'linear-gradient(160deg,#26c6da,#00838f)' }
+  ],
+  fruits: [
+    { key: 'apple', hi: 'सेब', en: 'Apple', bg: 'linear-gradient(160deg,#ff5252,#b71c1c)' },
+    { key: 'mango', hi: 'आम', en: 'Mango', bg: 'linear-gradient(160deg,#ffd54f,#ff6f00)' },
+    { key: 'banana', hi: 'केला', en: 'Banana', bg: 'linear-gradient(160deg,#ffee58,#f57f17)' },
+    { key: 'grapes', hi: 'अंगूर', en: 'Grapes', bg: 'linear-gradient(160deg,#ce93d8,#6a1b9a)' },
+    { key: 'watermelon', hi: 'तरबूज़', en: 'Watermelon', bg: 'linear-gradient(160deg,#66bb6a,#1b5e20)' },
+    { key: 'orange', hi: 'संतरा', en: 'Orange', bg: 'linear-gradient(160deg,#ffb74d,#e65100)' }
+  ],
+  veggies: [
+    { key: 'tomato', hi: 'टमाटर', en: 'Tomato', bg: 'linear-gradient(160deg,#ef5350,#c62828)' },
+    { key: 'carrot', hi: 'गाजर', en: 'Carrot', bg: 'linear-gradient(160deg,#ffa726,#ef6c00)' },
+    { key: 'brinjal', hi: 'बैंगन', en: 'Brinjal', bg: 'linear-gradient(160deg,#ab47bc,#4a148c)' },
+    { key: 'potato', hi: 'आलू', en: 'Potato', bg: 'linear-gradient(160deg,#bcaaa4,#5d4037)' },
+    { key: 'peas', hi: 'मटर', en: 'Peas', bg: 'linear-gradient(160deg,#66bb6a,#2e7d32)' },
+    { key: 'corn', hi: 'भुट्टा', en: 'Corn', bg: 'linear-gradient(160deg,#fdd835,#f57f17)' }
+  ]
+};
+
+/* =========================================
+   7. NAVIGATION & SPLASH INIT
+========================================= */
+let balloonTimer = null;
+let familyQuizTarget = null;
+
+// Build Splash 3D Animated Characters (Rayna + Chhota + Dev)
+document.getElementById('splash-stage').innerHTML =
+  buildCharRig('assets/images/chhota.png', 'छोटा', '#00bcd4', '#fff', 'idle', false) +
+  buildCharRig('assets/images/rayna.png', 'रायना', '#ff4081', '#ffd600', 'cheering', true) +
+  buildCharRig('assets/images/dev.png', 'देव', '#ff9800', '#4dd0e1', 'idle', false);
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function enterIsland() {
+  initAudio();
+  playWin();
+  const greet = getTimeGreeting();
+  document.getElementById('hub-greet-line').textContent = `${greet}!`;
+  showScreen('screen-hub');
+  speakNow(`${greet}! आओ अपनी जादुई दुनिया में खेलते हैं!`, 'hi-IN');
+  startFiveMinuteScheduler();
+}
+
+function goHub() {
+  stopCarnival();
+  playPop();
+  showScreen('screen-hub');
+}
+
+function cheerRaynaIdentity(el) {
+  playWin();
+  burstAtEl(el, 26);
+  addStar(2);
+  speakNow('ये कौन है? ये तो हमारी प्यारी बिटिया रायना है! मेरा नाम रायना है!', 'hi-IN');
+}
+
+function tapKidPal(name, line, el) {
+  playPop();
+  burstAtEl(el, 18);
+  addStar(1);
+  speakNow(line, 'hi-IN');
+}
+
+function openSpotlight(visualHtml, title, sub) {
+  document.getElementById('sp-visual').innerHTML = visualHtml;
+  document.getElementById('sp-title').textContent = title;
+  document.getElementById('sp-sub').textContent = sub;
+  document.getElementById('spotlight').classList.add('show');
+}
+function closeSpotlight() {
+  playPop();
+  document.getElementById('spotlight').classList.remove('show');
+}
+
+/* =========================================
+   8. ZONE RENDERERS
+========================================= */
+function openZone(zone) {
+  stopCarnival();
+  playWin();
+  const titleEl = document.getElementById('zone-title');
+  const tabsEl = document.getElementById('zone-tabs');
+  const bodyEl = document.getElementById('zone-content');
+  tabsEl.style.display = 'none';
+  tabsEl.innerHTML = '';
+  bodyEl.innerHTML = '';
+  showScreen('screen-zone');
+
+  if (zone === 'myname') {
+    titleEl.textContent = 'मेरा नाम: रायना';
+    renderNameBondingZone(bodyEl);
+  } else if (zone === 'abc') {
+    titleEl.textContent = 'A B C मैजिक फ़ॉरेस्ट';
+    renderABC(bodyEl);
+  } else if (zone === 'hindi') {
+    titleEl.textContent = 'हिंदी वर्णमाला महल';
+    renderHindi(tabsEl, bodyEl);
+  } else if (zone === 'numbers') {
+    titleEl.textContent = '1–100 गिनती रॉकेट';
+    renderNumbers(tabsEl, bodyEl);
+  } else if (zone === 'safari') {
+    titleEl.textContent = 'जंगल और बगीचा सफ़ारी';
+    renderSafari(tabsEl, bodyEl);
+  } else if (zone === 'family') {
+    titleEl.textContent = 'मेरा परिवार महल';
+    renderFamily(bodyEl);
+  } else if (zone === 'carnival') {
+    titleEl.textContent = 'गुब्बारा और बाजा मेला';
+    renderCarnival(bodyEl);
+  }
+}
+
+/* --- ZONE: MY NAME IS RAYNA (SUBCONSCIOUS SCHOOL-NAME BONDING!) --- */
+function renderNameBondingZone(bodyEl) {
+  const enLetters = ['R', 'A', 'Y', 'N', 'A'];
+  const hiLetters = ['रा', 'य', 'ना'];
+  bodyEl.innerHTML = `
+    <div class="name-stage">
+      <div style="margin-bottom:8px;" onclick="playFullNameMagic()">
+        ${buildCharRig('assets/images/rayna.png', 'रायना (RAYNA)', '#ff4081', '#ffd600', 'cheering', true)}
+      </div>
+      <p style="font-size:1.05rem;font-weight:900;color:#ad1457;margin-top:8px;">अक्षरों पर टच करो और अपना जादुई नाम चमकाओ!</p>
+      <div class="name-letters-row" id="en-name-row"></div>
+      <div class="name-letters-row" id="hi-name-row"></div>
+      <button class="btn-3d btn-play" style="margin-top:10px;padding:12px 28px;font-size:1.1rem;" onclick="playFullNameMagic()">मेरा नाम बोलो: रायना!</button>
+    </div>
+  `;
+  const enRow = document.getElementById('en-name-row');
+  enLetters.forEach((ch, idx) => {
+    const t = document.createElement('div');
+    t.className = 'name-letter-tile';
+    t.id = 'nl-en-' + idx;
+    t.style.background = TILE_GRADIENTS[idx % TILE_GRADIENTS.length];
+    t.textContent = ch;
+    t.onclick = () => {
+      playTone(440 + idx * 85, 0.25, 'triangle', 0.28);
+      t.classList.add('lit');
+      setTimeout(() => t.classList.remove('lit'), 480);
+      burstAtEl(t, 22);
+      addStar(2);
+      speakNow(ch, 'en-IN');
+    };
+    enRow.appendChild(t);
+  });
+
+  const hiRow = document.getElementById('hi-name-row');
+  hiLetters.forEach((ch, idx) => {
+    const t = document.createElement('div');
+    t.className = 'name-letter-tile';
+    t.style.width = '68px';
+    t.style.background = TILE_GRADIENTS[(idx + 2) % TILE_GRADIENTS.length];
+    t.textContent = ch;
+    t.onclick = () => {
+      playWin();
+      t.classList.add('lit');
+      setTimeout(() => t.classList.remove('lit'), 480);
+      burstAtEl(t, 24);
+      addStar(2);
+      speakNow(ch, 'hi-IN');
+    };
+    hiRow.appendChild(t);
+  });
+  speakNow('देखो ये हमारी प्यारी बिटिया रायना है! चलो अपना नाम चमकाते हैं!', 'hi-IN');
+}
+
+function playFullNameMagic() {
+  const letters = ['R', 'A', 'Y', 'N', 'A'];
+  letters.forEach((ch, i) => {
+    setTimeout(() => {
+      const el = document.getElementById('nl-en-' + i);
+      if (el) {
+        el.classList.add('lit');
+        burstAtEl(el, 18);
+        playTone(440 + i * 95, 0.2, 'triangle', 0.25);
+        setTimeout(() => el.classList.remove('lit'), 420);
+      }
+    }, i * 320);
+  });
+  setTimeout(() => {
+    playWin();
+    addStar(5);
+    speakNow('आर, ए, वाई, एन, ए... रायना! मेरा प्यारा नाम है रायना! शाबाश रायना!', 'hi-IN');
+  }, 1700);
+}
+
+/* --- ABC --- */
+function renderABC(bodyEl) {
+  const grid = document.createElement('div');
+  grid.className = 'tile-grid-3';
+  ABC_LIST.forEach((item, idx) => {
+    const t = document.createElement('div');
+    t.className = 'magic-tile';
+    t.style.background = TILE_GRADIENTS[idx % TILE_GRADIENTS.length];
+    t.innerHTML = `<div class="tile-big">${item[0]}</div><div class="tile-sub">${item[1]}</div>`;
+    t.onclick = () => {
+      playPop();
+      burstAtEl(t, 20);
+      addStar(1);
+      openSpotlight(`<div style="font-size:5.8rem;font-weight:900;color:#ff3d77;text-shadow:0 6px 0 #ffd600;">${item[0]}</div>`, `${item[0]} for ${item[1]}`, `${item[2]} • शाबाश रायना!`);
+      speakNow(`${item[0]} for ${item[1]}`, 'en-IN');
+      recordLearningAction();
+    };
+    grid.appendChild(t);
+  });
+  bodyEl.appendChild(grid);
+}
+
+/* --- HINDI --- */
+function renderHindi(tabsEl, bodyEl) {
+  tabsEl.style.display = 'flex';
+  const showGroup = (list, activeIdx) => {
+    tabsEl.innerHTML = '';
+    ['स्वर (अ–अः)', 'व्यंजन (क–ज्ञ)'].forEach((lbl, i) => {
+      const b = document.createElement('button');
+      b.className = 'tab-pill' + (i === activeIdx ? ' active' : '');
+      b.textContent = lbl;
+      b.onclick = () => { playPop(); showGroup(i === 0 ? HINDI_SWAR : HINDI_VYANJAN, i); };
+      tabsEl.appendChild(b);
+    });
+    bodyEl.innerHTML = '';
+    const grid = document.createElement('div');
+    grid.className = 'tile-grid-3';
+    list.forEach((item, idx) => {
+      const t = document.createElement('div');
+      t.className = 'magic-tile';
+      t.style.background = TILE_GRADIENTS[idx % TILE_GRADIENTS.length];
+      t.innerHTML = `<div class="tile-big">${item[0]}</div><div class="tile-sub">${item[1]}</div>`;
+      t.onclick = () => {
+        playPop();
+        burstAtEl(t, 20);
+        addStar(1);
+        openSpotlight(`<div style="font-size:5.4rem;font-weight:900;color:#e65100;text-shadow:0 5px 0 #ffeb3b;">${item[0]}</div>`, `${item[0]} से ${item[1]}`, 'शाबाश रायना!');
+        speakNow(`${item[0]} से ${item[1]}! शाबाश रायना!`, 'hi-IN');
+        recordLearningAction();
+      };
+      grid.appendChild(t);
+    });
+    bodyEl.appendChild(grid);
+  };
+  showGroup(HINDI_SWAR, 0);
+}
+
+/* --- NUMBERS 1-100 --- */
+function renderNumbers(tabsEl, bodyEl) {
+  tabsEl.style.display = 'flex';
+  const ranges = [[1,20],[21,40],[41,60],[61,80],[81,100]];
+  const showRange = (rIdx) => {
+    tabsEl.innerHTML = '';
+    ranges.forEach((rg, i) => {
+      const b = document.createElement('button');
+      b.className = 'tab-pill' + (i === rIdx ? ' active' : '');
+      b.textContent = `${rg[0]}–${rg[1]}`;
+      b.onclick = () => { playPop(); showRange(i); };
+      tabsEl.appendChild(b);
+    });
+    bodyEl.innerHTML = '';
+    const grid = document.createElement('div');
+    grid.className = 'tile-grid-4';
+    const [start, end] = ranges[rIdx];
+    for (let n = start; n <= end; n++) {
+      const t = document.createElement('div');
+      t.className = 'magic-tile';
+      t.style.background = TILE_GRADIENTS[n % TILE_GRADIENTS.length];
+      t.innerHTML = `<div class="tile-big" style="font-size:1.68rem;">${n}</div>`;
+      t.onclick = () => {
+        playTone(300 + (n % 20) * 35, 0.16, 'triangle', 0.24);
+        burstAtEl(t, 18);
+        addStar(1);
+        speakNow(`${n}`, 'hi-IN');
+        recordLearningAction();
+      };
+      grid.appendChild(t);
+    }
+    bodyEl.appendChild(grid);
+  };
+  showRange(0);
+}
+
+/* --- SAFARI --- */
+function renderSafari(tabsEl, bodyEl) {
+  tabsEl.style.display = 'flex';
+  const cats = [
+    { key: 'animals', label: 'जानवर (Animals)' },
+    { key: 'fruits', label: 'फल (Fruits)' },
+    { key: 'veggies', label: 'सब्ज़ियाँ (Veggies)' }
+  ];
+  const showCat = (cIdx) => {
+    tabsEl.innerHTML = '';
+    cats.forEach((c, i) => {
+      const b = document.createElement('button');
+      b.className = 'tab-pill' + (i === cIdx ? ' active' : '');
+      b.textContent = c.label;
+      b.onclick = () => { playPop(); showCat(i); };
+      tabsEl.appendChild(b);
+    });
+    bodyEl.innerHTML = '';
+    const grid = document.createElement('div');
+    grid.className = 'tile-grid-2';
+    SAFARI[cats[cIdx].key].forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'safari-card';
+      card.style.background = item.bg;
+      card.innerHTML = `<div class="safari-art">${safariSvg(item.key)}</div><h3>${item.hi}</h3><span>${item.en}</span>`;
+      card.onclick = () => {
+        playWin();
+        burstAtEl(card, 24);
+        addStar(2);
+        openSpotlight(safariSvg(item.key), item.hi, `${item.en} • शाबाश रायना!`);
+        speakNow(`${item.hi}! ${item.en}`, 'hi-IN');
+        recordLearningAction();
+      };
+      grid.appendChild(card);
+    });
+    bodyEl.appendChild(grid);
+  };
+  showCat(0);
+}
+
+/* --- FAMILY QUIZ --- */
+function renderFamily(bodyEl) {
+  familyQuizTarget = null;
+  bodyEl.innerHTML = `
+    <div class="quiz-banner">
+      <p id="fq-msg">सबकी फ़ोटो छूकर बात करो, या खेलो "पहचानो कौन?"!</p>
+      <button class="quiz-btn" onclick="startFamilyQuiz()">पहचानो कौन?</button>
+    </div>
+    <div class="family-grid" id="fam-grid"></div>
+  `;
+  const grid = document.getElementById('fam-grid');
+  ALL_FAMILY.forEach(f => {
+    const card = document.createElement('div');
+    card.className = 'family-card';
+    card.innerHTML = `<img src="${f.img}" alt="${f.name}"><h3>${f.name}</h3><p>टच करो!</p>`;
+    card.onclick = () => {
+      burstAtEl(card, 24);
+      if (familyQuizTarget) {
+        if (f.id === familyQuizTarget.id) {
+          playWin();
+          addStar(5);
+          openSpotlight(`<img src="${f.img}">`, 'शाबाश रायना!', `बिल्कुल सही! ये हैं ${f.name}!`);
+          speakNow(`शाबाश रायना! बिल्कुल सही! ये हैं ${f.name}!`, 'hi-IN');
+          familyQuizTarget = null;
+          document.getElementById('fq-msg').textContent = 'वाह रायना! फिर से खेलो "पहचानो कौन?"!';
+        } else {
+          playTone(220, 0.22, 'sawtooth', 0.16);
+          speakNow(`नहीं रायना, ये ${f.name} हैं। फिर से ढूँढो ${familyQuizTarget.name} कहाँ हैं?`, 'hi-IN');
+        }
+      } else {
+        if (f.id === 'dev') playBark(); else playPop();
+        addStar(1);
+        openSpotlight(`<img src="${f.img}">`, f.name, f.line);
+        speakNow(f.line, 'hi-IN');
+      }
+    };
+    grid.appendChild(card);
+  });
+}
+
+function startFamilyQuiz() {
+  familyQuizTarget = ALL_FAMILY[Math.floor(Math.random() * ALL_FAMILY.length)];
+  playWin();
+  document.getElementById('fq-msg').textContent = `रायना जल्दी ढूँढो: ${familyQuizTarget.name} कहाँ हैं?`;
+  speakNow(`रायना जल्दी ढूँढो! ${familyQuizTarget.name} कहाँ हैं?`, 'hi-IN');
+}
+
+/* --- CARNIVAL --- */
+function renderCarnival(bodyEl) {
+  bodyEl.innerHTML = `
+    <div class="carnival-arena" id="balloon-arena"></div>
+    <div class="xylo-wrap" id="xylo-wrap"></div>
+  `;
+  const notes = [
+    { n: 'सा', f: 261.6, c: '#ff1744' }, { n: 'रे', f: 293.7, c: '#ff6d00' },
+    { n: 'ग', f: 329.6, c: '#ffd600' }, { n: 'म', f: 349.2, c: '#00e676' },
+    { n: 'प', f: 392.0, c: '#00b0ff' }, { n: 'ध', f: 440.0, c: '#2979ff' },
+    { n: 'नि', f: 493.9, c: '#aa00ff' }, { n: 'सां', f: 523.3, c: '#ff4081' }
+  ];
+  const xw = document.getElementById('xylo-wrap');
+  notes.forEach(nt => {
+    const k = document.createElement('button');
+    k.className = 'xylo-key';
+    k.style.background = nt.c;
+    k.textContent = nt.n;
+    k.onpointerdown = (e) => {
+      e.stopPropagation();
+      playTone(nt.f, 0.35, 'triangle', 0.28);
+      burstAtEl(k, 14);
+      addStar(1);
+    };
+    xw.appendChild(k);
+  });
+
+  const arena = document.getElementById('balloon-arena');
+  const bColors = ['#ff1744','#ff9100','#00e676','#00b0ff','#d500f9','#ff4081'];
+  const bTokens = ['R','A','Y','N','A','1','2','3','अ','आ','क'];
+
+  function spawnBalloon() {
+    if (!document.getElementById('balloon-arena')) return;
+    const b = document.createElement('div');
+    b.className = 'float-balloon';
+    const col = bColors[Math.floor(Math.random() * bColors.length)];
+    const tok = bTokens[Math.floor(Math.random() * bTokens.length)];
+    const dur = 4.2 + Math.random() * 2.5;
+    b.style.left = (6 + Math.random() * 76) + '%';
+    b.style.animationDuration = dur + 's';
+    b.innerHTML = `
+      <svg viewBox="0 0 80 100" width="74" height="92">
+        <ellipse cx="40" cy="38" rx="30" ry="34" fill="${col}" stroke="#fff" stroke-width="3"/>
+        <ellipse cx="28" cy="24" rx="7" ry="11" fill="rgba(255,255,255,0.45)" transform="rotate(-20 28 24)"/>
+        <polygon points="34,72 46,72 40,78" fill="${col}"/>
+        <path d="M40 78 Q34 89 42 98" stroke="#fff" stroke-width="2.5" fill="none"/>
+      </svg>
+      <span class="balloon-label">${tok}</span>
+    `;
+    b.onpointerdown = (e) => {
+      e.stopPropagation();
+      playPop();
+      burstAtEl(b, 26);
+      addStar(2);
+      speakNow(tok, 'hi-IN');
+      b.remove();
+    };
+    arena.appendChild(b);
+    setTimeout(() => { if (b.parentNode) b.remove(); }, dur * 1000);
+  }
+  spawnBalloon();
+  spawnBalloon();
+  balloonTimer = setInterval(spawnBalloon, 950);
+}
+
+function stopCarnival() {
+  if (balloonTimer) { clearInterval(balloonTimer); balloonTimer = null; }
+}
+</script>
+</body>
+</html>
