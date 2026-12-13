@@ -27,7 +27,7 @@
     overflow: hidden;
     font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
     background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bot) 100%);
-    transition: background 1s ease;
+    transition: background 0.9s ease;
   }
   body.night-mode {
     --sky-top: #070d26;
@@ -44,7 +44,6 @@
     z-index: 9999;
   }
 
-  /* Living 3D-Shaded World Background */
   .world-bg {
     position: fixed;
     inset: 0;
@@ -55,53 +54,37 @@
     position: absolute;
     top: 14px;
     right: 16px;
-    width: 78px;
-    height: 78px;
+    width: 74px;
+    height: 74px;
     cursor: pointer;
     z-index: 6;
     animation: floatSlow 4s ease-in-out infinite;
-    filter: drop-shadow(0 0 20px rgba(255, 224, 51, 0.95));
-    transition: transform 0.3s cubic-bezier(.34,1.56,.64,1);
+    filter: drop-shadow(0 0 18px rgba(255, 224, 51, 0.9));
   }
-  .sky-sun:active { transform: scale(1.25) rotate(35deg); }
   .cloud {
     position: absolute;
     cursor: pointer;
     z-index: 4;
     filter: drop-shadow(0 8px 12px rgba(0, 80, 140, 0.2));
   }
-  .cloud-1 { top: 20px; left: -12%; width: 128px; animation: drift 26s linear infinite; }
-  .cloud-2 { top: 76px; left: -22%; width: 102px; animation: drift 34s linear infinite 9s; }
-  .cloud-3 { top: 44px; left: -18%; width: 88px; animation: drift 29s linear infinite 17s; }
-
-  .butterfly {
-    position: absolute;
-    width: 44px;
-    height: 44px;
-    z-index: 5;
-    cursor: pointer;
-    animation: flyPath 16s ease-in-out infinite;
-  }
-  .butterfly-2 {
-    top: 28%;
-    animation: flyPath 21s ease-in-out infinite reverse 4s;
-  }
+  .cloud-1 { top: 20px; left: -12%; width: 124px; animation: drift 26s linear infinite; }
+  .cloud-2 { top: 76px; left: -22%; width: 100px; animation: drift 34s linear infinite 9s; }
 
   .meadow-hills {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 135px;
+    height: 120px;
     z-index: 1;
     pointer-events: none;
   }
   .hill-back {
     position: absolute;
-    bottom: 24px;
+    bottom: 22px;
     left: -10%;
     width: 120%;
-    height: 110px;
+    height: 95px;
     background: radial-gradient(ellipse at 50% 0%, #8bc34a 0%, #558b2f 75%);
     border-radius: 50% 50% 0 0;
   }
@@ -110,13 +93,11 @@
     bottom: 0;
     left: -15%;
     width: 130%;
-    height: 85px;
+    height: 75px;
     background: linear-gradient(180deg, #64dd17 0%, #2e7d32 100%);
     border-radius: 50% 50% 0 0;
-    box-shadow: inset 0 8px 18px rgba(255,255,255,0.35);
   }
 
-  /* App Screens */
   .screen {
     position: fixed;
     inset: 0;
@@ -125,107 +106,67 @@
     z-index: 10;
     padding: env(safe-area-inset-top, 10px) 12px env(safe-area-inset-bottom, 10px);
   }
-  .screen.active { display: flex; animation: screenIn 0.36s cubic-bezier(.22,1,.36,1); }
+  .screen.active { display: flex; animation: screenIn 0.32s ease; }
 
-  /* 3D-Shaded Animated Character Rig (Real Photo Head + Pixar-Style Moving Body) */
-  .char-rig {
-    position: relative;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    cursor: pointer;
-    transition: transform 0.25s cubic-bezier(.34,1.56,.64,1);
-  }
-  .char-rig.walking { animation: walkStep 0.45s ease-in-out infinite; }
-  .char-rig.cheering { animation: cheerJump 0.55s ease-in-out infinite; }
-  .char-rig.idle { animation: breatheIdle 2.8s ease-in-out infinite; }
-  .char-head-wrap {
-    position: relative;
-    z-index: 3;
-  }
-  .char-head {
-    width: 78px;
-    height: 78px;
+  /* Clean Portrait Frame (No Overlapping Body/Crown Clutter) */
+  .clean-avatar {
+    width: 112px;
+    height: 112px;
     border-radius: 50%;
     object-fit: cover;
-    border: 4px solid #fff;
-    box-shadow: 0 8px 18px rgba(0,0,0,0.32), 0 0 0 4px var(--ring, #ff4081);
+    border: 5px solid #fff;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.28), 0 0 0 4px var(--ring, #ff4081);
     background: #fff3e0;
     display: block;
   }
-  .char-crown {
-    position: absolute;
-    top: -18px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 38px;
-    height: 24px;
-    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.3));
-  }
-  .char-body-svg {
-    width: 76px;
-    height: 62px;
-    margin-top: -10px;
-    z-index: 2;
-    filter: drop-shadow(0 6px 8px rgba(0,0,0,0.28));
-  }
-  .char-arm-l { transform-origin: 22px 18px; animation: waveArmL 1.8s ease-in-out infinite; }
-  .char-arm-r { transform-origin: 58px 18px; animation: waveArmR 1.8s ease-in-out infinite; }
-  .char-rig.cheering .char-arm-l { animation: cheerArmL 0.45s ease-in-out infinite; }
-  .char-rig.cheering .char-arm-r { animation: cheerArmR 0.45s ease-in-out infinite; }
-  .char-tag {
-    margin-top: -4px;
-    background: linear-gradient(180deg, #ff4081, #c51162);
-    color: #fff;
-    border: 2.5px solid #fff;
-    border-radius: 14px;
-    padding: 2px 10px;
-    font-size: 0.78rem;
-    font-weight: 900;
-    white-space: nowrap;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.28);
-    z-index: 4;
+  .clean-avatar-sm {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.24), 0 0 0 3px var(--ring, #ff9800);
+    background: #fff3e0;
+    display: block;
   }
 
-  /* Splash Screen */
+  /* Splash */
   #screen-splash {
     align-items: center;
     justify-content: center;
     text-align: center;
-    gap: 14px;
+    gap: 16px;
   }
-  .splash-stage {
+  .splash-row {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 12px;
   }
   .title-badge {
     background: linear-gradient(135deg, #ff1744 0%, #ff8f00 55%, #ffd600 100%);
-    padding: 12px 24px;
-    border-radius: 32px;
+    padding: 12px 22px;
+    border-radius: 28px;
     border: 4px solid #fff;
-    box-shadow: 0 12px 26px rgba(255, 23, 68, 0.42), inset 0 4px 10px rgba(255,255,255,0.6);
-    transform: rotate(-1.2deg);
+    box-shadow: 0 12px 24px rgba(255, 23, 68, 0.38);
   }
   .title-badge h1 {
-    font-size: 1.82rem;
+    font-size: 1.75rem;
     font-weight: 900;
     color: #fff;
-    text-shadow: 0 3px 0 #b71c1c, 0 6px 12px rgba(0,0,0,0.28);
+    text-shadow: 0 3px 0 #b71c1c;
   }
   .title-badge p {
-    font-size: 0.96rem;
-    font-weight: 900;
+    font-size: 0.94rem;
+    font-weight: 800;
     color: #fffde7;
     margin-top: 3px;
   }
 
-  /* Glossy 3D Arcade Buttons */
   .btn-3d {
     position: relative;
     border: 4px solid #fff;
-    border-radius: 36px;
+    border-radius: 34px;
     font-weight: 900;
     color: #fff;
     cursor: pointer;
@@ -244,69 +185,77 @@
     left: 10%;
     width: 80%;
     height: 36%;
-    background: linear-gradient(180deg, rgba(255,255,255,0.62), rgba(255,255,255,0));
+    background: linear-gradient(180deg, rgba(255,255,255,0.58), rgba(255,255,255,0));
     border-radius: 20px;
     pointer-events: none;
   }
-  .btn-3d:active { transform: translateY(5px) scale(0.95); }
+  .btn-3d:active { transform: translateY(4px) scale(0.96); }
   .btn-play {
     background: linear-gradient(180deg, #43e97b 0%, #0f9b8e 100%);
-    box-shadow: 0 9px 0 #096860, 0 16px 28px rgba(0,0,0,0.35);
-    padding: 15px 40px;
-    font-size: 1.38rem;
-    animation: pulseGlow 1.9s infinite;
+    box-shadow: 0 8px 0 #096860, 0 14px 24px rgba(0,0,0,0.32);
+    padding: 14px 36px;
+    font-size: 1.32rem;
   }
   .btn-gold {
     background: linear-gradient(180deg, #ffea00 0%, #ff8f00 100%);
-    box-shadow: 0 7px 0 #c66900, 0 12px 20px rgba(0,0,0,0.28);
+    box-shadow: 0 6px 0 #c66900;
     color: #4a148c;
     text-shadow: none;
-    padding: 10px 22px;
-    font-size: 1rem;
+    padding: 10px 20px;
+    font-size: 0.96rem;
   }
   .btn-pink {
     background: linear-gradient(180deg, #ff4081 0%, #c51162 100%);
-    box-shadow: 0 7px 0 #880e4f, 0 12px 20px rgba(0,0,0,0.28);
-    padding: 11px 22px;
-    font-size: 1rem;
+    box-shadow: 0 6px 0 #880e4f;
+    padding: 10px 20px;
+    font-size: 0.96rem;
   }
 
-  /* HUD Bar */
+  /* HUD */
   .hud-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
     padding: 7px 9px;
-    background: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.34);
     backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 3px solid rgba(255, 255, 255, 0.88);
+    border: 3px solid rgba(255, 255, 255, 0.9);
     border-radius: 26px;
-    box-shadow: 0 8px 20px rgba(0, 40, 80, 0.18);
+    box-shadow: 0 8px 18px rgba(0, 40, 80, 0.16);
     z-index: 20;
     margin-bottom: 8px;
   }
   .hud-btn {
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     border: 3px solid #fff;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 4px 0 rgba(0,0,0,0.24);
+    box-shadow: 0 4px 0 rgba(0,0,0,0.22);
     flex-shrink: 0;
   }
   .hud-btn:active { transform: translateY(3px) scale(0.92); }
   .hud-home { background: linear-gradient(180deg, #ff5f6d, #d81b60); }
   .hud-sound { background: linear-gradient(180deg, #38ef7d, #11998e); }
-  .hud-party { background: linear-gradient(180deg, #ff9800, #e65100); width: auto; border-radius: 20px; padding: 0 10px; font-size: 0.72rem; font-weight: 900; color: #fff; }
+  .hud-pill-btn {
+    background: linear-gradient(180deg, #ff9800, #e65100);
+    border: 3px solid #fff;
+    border-radius: 20px;
+    padding: 6px 11px;
+    font-size: 0.76rem;
+    font-weight: 900;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #9b3000;
+  }
   .hud-title {
     flex: 1;
     text-align: center;
-    font-size: 1.04rem;
+    font-size: 1.02rem;
     font-weight: 900;
     color: #fff;
     text-shadow: 0 2px 5px rgba(0, 35, 80, 0.58);
@@ -322,7 +271,7 @@
     border: 3px solid #fff;
     border-radius: 20px;
     padding: 4px 10px;
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     font-weight: 900;
     color: #fff;
     text-shadow: 0 2px 3px rgba(0,0,0,0.35);
@@ -330,53 +279,43 @@
     flex-shrink: 0;
   }
 
-  /* Live Study Companion Strip (Rayna Studying + Chhota + Mahi + Dev Always Alive!) */
+  /* Companion Strip */
   .companion-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    background: linear-gradient(135deg, rgba(255,255,255,0.88), rgba(255,248,225,0.92));
+    background: rgba(255, 255, 255, 0.9);
     border: 3.5px solid #fff;
     border-radius: 24px;
-    padding: 6px 10px;
+    padding: 7px 10px;
     margin-bottom: 8px;
-    box-shadow: 0 8px 18px rgba(0,0,0,0.18);
-    z-index: 15;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.16);
   }
   .comp-left {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     cursor: pointer;
   }
   .comp-left img {
-    width: 52px;
-    height: 52px;
+    width: 54px;
+    height: 54px;
     border-radius: 50%;
     object-fit: cover;
     border: 3.5px solid #ff4081;
-    box-shadow: 0 4px 10px rgba(255, 64, 129, 0.35);
-    animation: breatheIdle 2.4s ease-in-out infinite;
   }
-  .comp-text h4 { font-size: 0.92rem; font-weight: 900; color: #c51162; }
-  .comp-text p { font-size: 0.74rem; font-weight: 800; color: #4e342e; }
-  .comp-pals {
-    display: flex;
-    gap: 5px;
-    align-items: center;
-  }
+  .comp-text h4 { font-size: 0.94rem; font-weight: 900; color: #c51162; }
+  .comp-text p { font-size: 0.76rem; font-weight: 800; color: #3e2723; }
+  .comp-pals { display: flex; gap: 6px; align-items: center; }
   .comp-pals img {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     object-fit: cover;
     border: 2.5px solid #ff9800;
     cursor: pointer;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.22);
-    transition: transform 0.15s;
   }
-  .comp-pals img:active { transform: scale(1.25) rotate(8deg); }
 
   .scroll-body {
     flex: 1;
@@ -387,7 +326,7 @@
   }
   .scroll-body::-webkit-scrollbar { display: none; }
 
-  /* Hub Grid */
+  /* Hub Tiles */
   .island-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -406,8 +345,7 @@
     text-align: center;
     gap: 6px;
     cursor: pointer;
-    box-shadow: 0 8px 0 rgba(0,0,0,0.22), 0 14px 22px rgba(0,0,0,0.22);
-    transition: transform 0.14s cubic-bezier(.34,1.56,.64,1);
+    box-shadow: 0 8px 0 rgba(0,0,0,0.22), 0 14px 22px rgba(0,0,0,0.2);
     overflow: hidden;
   }
   .portal-card::before {
@@ -416,12 +354,12 @@
     top: 4px;
     left: 10%;
     width: 80%;
-    height: 35%;
-    background: linear-gradient(180deg, rgba(255,255,255,0.52), rgba(255,255,255,0));
+    height: 34%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0));
     border-radius: 18px;
     pointer-events: none;
   }
-  .portal-card:active { transform: translateY(5px) scale(0.95); }
+  .portal-card:active { transform: translateY(4px) scale(0.96); }
   .p-name   { background: linear-gradient(135deg, #ff1744 0%, #ff6d00 55%, #ffd600 100%); grid-column: span 2; flex-direction: row; justify-content: space-around; padding: 12px 14px; }
   .p-abc    { background: linear-gradient(160deg, #00c6ff 0%, #0052d4 100%); }
   .p-hindi  { background: linear-gradient(160deg, #ff9966 0%, #ff5e62 100%); }
@@ -431,12 +369,11 @@
   .p-family { background: linear-gradient(160deg, #ff512f 0%, #dd2476 100%); }
 
   .portal-art {
-    width: 70px;
-    height: 70px;
+    width: 68px;
+    height: 68px;
     display: flex;
     align-items: center;
     justify-content: center;
-    animation: floatSlow 3.3s ease-in-out infinite;
     flex-shrink: 0;
   }
   .portal-card h2 {
@@ -444,12 +381,11 @@
     font-weight: 900;
     color: #fff;
     text-shadow: 0 2px 4px rgba(0,0,0,0.38);
-    line-height: 1.15;
   }
   .portal-card span {
     font-size: 0.76rem;
     font-weight: 800;
-    color: rgba(255,255,255,0.96);
+    color: #fff;
     background: rgba(0,0,0,0.22);
     padding: 3px 10px;
     border-radius: 12px;
@@ -457,48 +393,44 @@
     margin-top: 3px;
   }
 
-  /* ============================================
-     NAME BONDING MAGIC ROOM ("मेरा नाम: रायना")
-  ============================================ */
+  /* Name Bonding */
   .name-stage {
     background: linear-gradient(165deg, #fffde7 0%, #ffe0b2 100%);
     border: 5px solid #fff;
     border-radius: 30px;
     padding: 16px 12px;
     text-align: center;
-    box-shadow: 0 14px 28px rgba(0,0,0,0.24);
+    box-shadow: 0 14px 26px rgba(0,0,0,0.22);
   }
   .name-letters-row {
     display: flex;
     justify-content: center;
     gap: 7px;
-    margin: 14px 0 10px;
+    margin: 12px 0;
     flex-wrap: wrap;
   }
   .name-letter-tile {
     width: 52px;
-    height: 60px;
+    height: 58px;
     border-radius: 18px;
     border: 3.5px solid #fff;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.85rem;
+    font-size: 1.8rem;
     font-weight: 900;
     color: #fff;
     cursor: pointer;
-    box-shadow: 0 6px 0 rgba(0,0,0,0.24);
-    transition: transform 0.16s cubic-bezier(.34,1.56,.64,1);
+    box-shadow: 0 6px 0 rgba(0,0,0,0.22);
+    transition: transform 0.16s ease;
   }
-  .name-letter-tile.lit { transform: scale(1.2) translateY(-8px) rotate(-4deg); box-shadow: 0 0 22px #ffd600, 0 6px 0 rgba(0,0,0,0.2); }
+  .name-letter-tile.lit { transform: scale(1.18) translateY(-6px); }
 
-  /* ============================================
-     AUTOMATIC CARETAKING BREAK OVERLAY
-  ============================================ */
+  /* Overlays (Caretaking Break & 5-Min Family Playtime Break) */
   .overlay-stage {
     position: fixed;
     inset: 0;
-    background: linear-gradient(180deg, #1ea7fd 0%, #8be0ff 54%, #7cb342 54%, #2e7d32 100%);
+    background: linear-gradient(180deg, #1ea7fd 0%, #8be0ff 56%, #7cb342 56%, #2e7d32 100%);
     z-index: 800;
     display: none;
     flex-direction: column;
@@ -507,7 +439,7 @@
     padding: env(safe-area-inset-top, 14px) 14px env(safe-area-inset-bottom, 16px);
     overflow: hidden;
   }
-  .overlay-stage.show { display: flex; animation: fadeIn 0.35s ease; }
+  .overlay-stage.show { display: flex; animation: fadeIn 0.3s ease; }
 
   .speech-cloud {
     width: 100%;
@@ -515,223 +447,112 @@
     background: #fff;
     border: 4px solid #ff9800;
     border-radius: 26px;
-    padding: 12px 16px;
+    padding: 12px 14px;
     text-align: center;
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     font-weight: 900;
     color: #c2185b;
-    box-shadow: 0 10px 24px rgba(0,0,0,0.24);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.22);
     z-index: 25;
   }
 
-  .care-scene {
-    position: relative;
+  .care-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 390px;
+    flex: 1;
+    z-index: 15;
+  }
+  .care-pair {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    width: 100%;
+    gap: 10px;
+  }
+  .care-person-card {
+    background: rgba(255,255,255,0.92);
+    border: 4px solid #fff;
+    border-radius: 26px;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.22);
+    min-width: 132px;
+  }
+  .care-person-card span { font-size: 0.96rem; font-weight: 900; color: #3e2723; }
+
+  .treat-item-btn {
+    width: 118px;
+    height: 124px;
+    background: radial-gradient(circle at 50% 45%, #fffde7, #ffe082);
+    border: 4px solid #fff;
+    border-radius: 28px;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.28), 0 0 0 4px #00e676;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+  }
+  .treat-item-btn:active { transform: scale(1.12); }
+  .treat-item-btn.finished { transform: scale(0.3); opacity: 0; pointer-events: none; }
+  .treat-art { width: 72px; height: 72px; }
+  .treat-lbl { font-size: 0.84rem; font-weight: 900; color: #bf360c; background: #fff; padding: 2px 10px; border-radius: 10px; margin-top: 2px; }
+
+  /* 5-Min Family Playtime */
+  .party-body {
     width: 100%;
     max-width: 400px;
     flex: 1;
     display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    padding-bottom: 18px;
-  }
-
-  /* 3D Colorful House Backdrop in Care & Family Break */
-  .mini-house {
-    position: absolute;
-    bottom: 62px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 240px;
-    height: 220px;
-    z-index: 2;
-  }
-  .mh-roof {
-    width: 260px;
-    height: 82px;
-    margin-left: -10px;
-    background: linear-gradient(180deg, #ff1744, #ad1457);
-    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
-    filter: drop-shadow(0 6px 6px rgba(0,0,0,0.28));
-  }
-  .mh-wall {
-    width: 224px;
-    height: 142px;
-    margin: -4px auto 0;
-    background: linear-gradient(180deg, #fff59d, #ffca28);
-    border: 5px solid #fff;
-    border-radius: 0 0 18px 18px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    position: relative;
-    box-shadow: 0 12px 24px rgba(0,0,0,0.28);
-  }
-  .mh-door-frame {
-    width: 86px;
-    height: 108px;
-    background: #2b140e;
-    border: 4px solid #fff;
-    border-bottom: none;
-    border-radius: 42px 42px 0 0;
-    perspective: 550px;
-    position: relative;
-  }
-  .mh-door-leaf {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(160deg, #ff7043, #bf360c);
-    border-radius: 38px 38px 0 0;
-    transform-origin: left center;
-    transition: transform 0.7s cubic-bezier(.34,1.3,.64,1);
-  }
-  .mh-door-frame.open .mh-door-leaf { transform: rotateY(-125deg); }
-
-  /* Moving Elder Actor + Treat */
-  .elder-actor {
-    position: absolute;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) scale(0.35);
-    opacity: 0;
-    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 8px;
+    justify-content: center;
+    gap: 10px;
     z-index: 15;
-    transition: all 0.9s cubic-bezier(.22,1,.36,1);
   }
-  .elder-actor.arrived {
-    left: 66%;
-    transform: translateX(-50%) scale(1);
-    opacity: 1;
-  }
-  .elder-actor.leaving {
-    left: 50%;
-    bottom: 72px;
-    transform: translateX(-50%) scale(0.3);
-    opacity: 0;
-  }
-
-  /* Rayna Seated/Standing Left Side Receiving Care */
-  .rayna-receiver {
-    position: absolute;
-    bottom: 20px;
-    left: 20%;
-    transform: translateX(-50%);
-    z-index: 16;
-  }
-
-  .treat-item-btn {
-    position: relative;
-    width: 96px;
-    height: 110px;
-    background: radial-gradient(circle at 50% 45%, #fffde7, #ffe082);
-    border: 4px solid #fff;
-    border-radius: 26px;
-    box-shadow: 0 10px 22px rgba(0,0,0,0.32), 0 0 0 5px #00e676;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+  .party-status-badge {
+    background: linear-gradient(180deg, #ff4081, #c51162);
+    color: #fff;
+    border: 3px solid #fff;
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 0.9rem;
+    font-weight: 900;
     cursor: pointer;
-    animation: treatWiggle 1.4s ease-in-out infinite;
-    transition: transform 0.55s cubic-bezier(.34,1.56,.64,1), opacity 0.45s ease;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.24);
   }
-  .treat-item-btn.flying {
-    transform: translate(-115px, -12px) scale(1.15) rotate(-14deg);
-  }
-  .treat-item-btn.finished {
-    transform: translate(-115px, -12px) scale(0.2);
-    opacity: 0;
-    pointer-events: none;
-  }
-  .treat-art { width: 68px; height: 68px; }
-  .treat-lbl { font-size: 0.76rem; font-weight: 900; color: #bf360c; background: #fff; padding: 2px 8px; border-radius: 10px; }
-
-  /* ============================================
-     5-MINUTE FULL FAMILY PLAYTIME BREAK OVERLAY
-  ============================================ */
-  .party-lawn {
-    position: relative;
-    width: 100%;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    overflow: hidden;
-  }
-  .party-rayna-walker {
-    position: absolute;
-    bottom: 18px;
-    left: 16%;
-    z-index: 20;
-    transition: all 1.1s cubic-bezier(.22,1,.36,1);
-  }
-  .party-rayna-walker.at-door {
-    left: 50%;
-    bottom: 92px;
-    transform: translateX(-50%) scale(0.88);
-  }
-  .party-rayna-walker.playing {
-    left: 50%;
-    bottom: 14px;
-    transform: translateX(-50%) scale(1.06);
-  }
-
-  .party-crowd {
-    position: relative;
-    width: 100%;
+  .party-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    padding: 8px 4px 10px;
-    z-index: 18;
-    opacity: 0;
-    transform: scale(0.5) translateY(30px);
-    transition: all 0.7s cubic-bezier(.34,1.56,.64,1);
+    width: 100%;
+    opacity: 0.35;
+    transition: opacity 0.45s ease;
   }
-  .party-crowd.out {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-  .party-member-cell {
+  .party-grid.active { opacity: 1; }
+  .party-card {
+    background: rgba(255,255,255,0.92);
+    border: 3px solid #fff;
+    border-radius: 20px;
+    padding: 8px 4px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 4px;
     cursor: pointer;
-    animation: heroBounce 1.9s ease-in-out infinite;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
   }
-  .party-member-cell:nth-child(even) { animation-delay: 0.35s; }
-  .party-member-cell img {
-    width: 68px;
-    height: 68px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 4px solid #fff;
-    box-shadow: 0 8px 16px rgba(0,0,0,0.3), 0 0 0 4px #ffeb3b;
-    background: #fff;
-  }
-  .party-member-cell span {
-    margin-top: -6px;
-    background: linear-gradient(180deg, #ff4081, #c51162);
-    color: #fff;
-    border: 2px solid #fff;
-    border-radius: 12px;
-    padding: 1px 8px;
-    font-size: 0.72rem;
-    font-weight: 900;
-  }
-  .party-ball {
-    position: absolute;
-    width: 64px;
-    height: 64px;
-    top: 32%;
-    left: 18%;
-    z-index: 25;
-    cursor: pointer;
-    transition: left 0.55s cubic-bezier(.34,1.56,.64,1), top 0.55s cubic-bezier(.34,1.56,.64,1), transform 0.55s ease;
-    filter: drop-shadow(0 8px 10px rgba(0,0,0,0.35));
-  }
+  .party-card:active { transform: scale(1.08); }
+  .party-card span { font-size: 0.78rem; font-weight: 900; color: #3e2723; }
   .party-timer-pill {
     background: linear-gradient(180deg, #ffea00, #ff6d00);
     color: #4a148c;
@@ -740,10 +561,9 @@
     padding: 6px 16px;
     font-size: 0.95rem;
     font-weight: 900;
-    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
   }
 
-  /* Standard Learning Grids */
+  /* Grids & Tiles */
   .tabs-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px; }
   .tabs-row::-webkit-scrollbar { display: none; }
   .tab-pill {
@@ -751,17 +571,15 @@
     padding: 8px 14px;
     border-radius: 20px;
     border: 3px solid #fff;
-    background: rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.32);
     color: #fff;
     font-weight: 900;
     font-size: 0.86rem;
     cursor: pointer;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
   }
   .tab-pill.active {
     background: linear-gradient(180deg, #ffeb3b, #ff9800);
     color: #3e2723;
-    text-shadow: none;
     box-shadow: 0 4px 0 #e65100;
   }
 
@@ -796,8 +614,8 @@
     border-radius: 14px;
     pointer-events: none;
   }
-  .magic-tile:active { transform: scale(1.12) translateY(-4px); }
-  .tile-big { font-size: 1.95rem; line-height: 1.05; text-shadow: 0 3px 5px rgba(0,0,0,0.32); }
+  .magic-tile:active { transform: scale(1.1) translateY(-3px); }
+  .tile-big { font-size: 1.92rem; line-height: 1.05; text-shadow: 0 3px 5px rgba(0,0,0,0.32); }
   .tile-sub { font-size: 0.78rem; background: rgba(0,0,0,0.22); padding: 2px 8px; border-radius: 10px; }
 
   .safari-card {
@@ -811,8 +629,8 @@
     cursor: pointer;
     box-shadow: 0 8px 0 rgba(0,0,0,0.22), 0 12px 20px rgba(0,0,0,0.2);
   }
-  .safari-card:active { transform: scale(1.08) rotate(2deg); }
-  .safari-art { width: 84px; height: 84px; animation: floatSlow 3.2s ease-in-out infinite; }
+  .safari-card:active { transform: scale(1.06); }
+  .safari-art { width: 88px; height: 88px; }
   .safari-card h3 { font-size: 1.04rem; font-weight: 900; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.45); }
   .safari-card span { font-size: 0.8rem; font-weight: 800; color: #fffde7; background: rgba(0,0,0,0.25); padding: 2px 10px; border-radius: 12px; }
 
@@ -828,14 +646,6 @@
     gap: 6px;
     box-shadow: 0 8px 0 #e65100, 0 12px 20px rgba(0,0,0,0.22);
     cursor: pointer;
-  }
-  .family-card img {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 5px solid #ff9800;
-    background: #ffe0b2;
   }
   .family-card h3 { font-size: 1.02rem; font-weight: 900; color: #d81b60; }
   .family-card p { font-size: 0.78rem; font-weight: 800; color: #4e342e; }
@@ -865,7 +675,6 @@
     white-space: nowrap;
   }
 
-  /* Carnival */
   .carnival-arena {
     position: relative;
     height: 48vh;
@@ -904,7 +713,7 @@
     border-radius: 24px;
   }
   .xylo-key {
-    height: 84px;
+    height: 82px;
     border-radius: 14px;
     border: 3px solid #fff;
     color: #fff;
@@ -917,9 +726,8 @@
     cursor: pointer;
     box-shadow: 0 6px 0 rgba(0,0,0,0.28);
   }
-  .xylo-key:active { transform: translateY(5px) scale(0.95); }
+  .xylo-key:active { transform: translateY(4px) scale(0.95); }
 
-  /* Spotlight Popup */
   .spotlight-modal {
     position: fixed;
     inset: 0;
@@ -937,11 +745,10 @@
     max-width: 340px;
     background: linear-gradient(165deg, #fffde7 0%, #ffe0b2 100%);
     border: 6px solid #fff;
-    border-radius: 36px;
+    border-radius: 34px;
     padding: 20px 16px;
     text-align: center;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.45), 0 0 0 6px #ff9800;
-    animation: popIn 0.3s cubic-bezier(.34,1.56,.64,1);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.42), 0 0 0 5px #ff9800;
   }
   .spotlight-visual {
     width: 144px;
@@ -950,7 +757,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    animation: heroBounce 2s ease-in-out infinite;
   }
   .spotlight-visual img {
     width: 140px;
@@ -959,117 +765,79 @@
     object-fit: cover;
     border: 6px solid #ff5722;
   }
-  .spotlight-box h2 { font-size: 1.85rem; font-weight: 900; color: #d81b60; }
-  .spotlight-box p { font-size: 1.06rem; font-weight: 800; color: #3e2723; margin: 6px 0 14px; }
+  .spotlight-box h2 { font-size: 1.8rem; font-weight: 900; color: #d81b60; }
+  .spotlight-box p { font-size: 1.04rem; font-weight: 800; color: #3e2723; margin: 6px 0 14px; }
 
   @keyframes drift { from { transform: translateX(0); } to { transform: translateX(135vw); } }
-  @keyframes flyPath {
-    0% { transform: translate(5vw, 18vh) rotate(8deg); }
-    25% { transform: translate(42vw, 10vh) rotate(-10deg); }
-    50% { transform: translate(80vw, 22vh) rotate(12deg); }
-    75% { transform: translate(35vw, 30vh) rotate(-8deg); }
-    100% { transform: translate(5vw, 18vh) rotate(8deg); }
-  }
-  @keyframes floatSlow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
-  @keyframes heroBounce { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-9px) scale(1.04); } }
-  @keyframes breatheIdle { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.03); } }
-  @keyframes walkStep { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
-  @keyframes cheerJump { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-18px) scale(1.07); } }
-  @keyframes waveArmL { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-16deg); } }
-  @keyframes waveArmR { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(18deg); } }
-  @keyframes cheerArmL { 0%,100% { transform: rotate(-25deg); } 50% { transform: rotate(-75deg); } }
-  @keyframes cheerArmR { 0%,100% { transform: rotate(25deg); } 50% { transform: rotate(75deg); } }
-  @keyframes treatWiggle { 0%,100% { transform: rotate(-3deg) scale(1); } 50% { transform: rotate(4deg) scale(1.06); } }
-  @keyframes pulseGlow { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-  @keyframes screenIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+  @keyframes floatSlow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  @keyframes screenIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes popIn { from { transform: scale(0.55); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-  @keyframes balloonRise { from { transform: translateY(54vh) rotate(-6deg); } to { transform: translateY(-130px) rotate(8deg); } }
+  @keyframes balloonRise { from { transform: translateY(52vh); } to { transform: translateY(-130px); } }
 </style>
 </head>
 <body>
 
 <canvas id="fx-canvas"></canvas>
 
-<!-- Living Interactive Sky, Butterflies & Garden -->
 <div class="world-bg">
   <div class="sky-sun" onclick="toggleDayNight(event)">
-    <svg viewBox="0 0 100 100" width="78" height="78">
+    <svg viewBox="0 0 100 100" width="74" height="74">
       <defs>
-        <radialGradient id="sunGrad" cx="40%" cy="35%" r="60%">
+        <radialGradient id="sunG" cx="40%" cy="35%" r="60%">
           <stop offset="0%" stop-color="#fff9c4"/>
           <stop offset="55%" stop-color="#ffd600"/>
           <stop offset="100%" stop-color="#ff6d00"/>
         </radialGradient>
       </defs>
-      <g stroke="#ffea00" stroke-width="6" stroke-linecap="round">
-        <line x1="50" y1="6" x2="50" y2="18"/><line x1="50" y1="82" x2="50" y2="94"/>
-        <line x1="6" y1="50" x2="18" y2="50"/><line x1="82" y1="50" x2="94" y2="50"/>
-        <line x1="19" y1="19" x2="28" y2="28"/><line x1="72" y1="72" x2="81" y2="81"/>
-        <line x1="81" y1="19" x2="72" y2="28"/><line x1="28" y1="72" x2="19" y2="81"/>
-      </g>
-      <circle cx="50" cy="50" r="26" fill="url(#sunGrad)" stroke="#fff" stroke-width="3"/>
-      <circle cx="42" cy="46" r="3.2" fill="#4e342e"/><circle cx="58" cy="46" r="3.2" fill="#4e342e"/>
-      <path d="M42 56 Q50 64 58 56" fill="none" stroke="#4e342e" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="50" cy="50" r="32" fill="url(#sunG)" stroke="#fff" stroke-width="4"/>
+      <circle cx="40" cy="46" r="3.5" fill="#4e342e"/><circle cx="60" cy="46" r="3.5" fill="#4e342e"/>
+      <path d="M41 58 Q50 66 59 58" fill="none" stroke="#4e342e" stroke-width="3.5" stroke-linecap="round"/>
     </svg>
   </div>
-
-  <div class="cloud cloud-1" onclick="cloudSplash(event)">
-    <svg viewBox="0 0 160 80" width="128"><path d="M35 68 H125 A22 22 0 0 0 128 25 A32 32 0 0 0 68 15 A26 26 0 0 0 32 32 A19 19 0 0 0 35 68 Z" fill="#ffffff" stroke="#e1f5fe" stroke-width="4"/></svg>
+  <div class="cloud cloud-1" onclick="sfxSplash(event)">
+    <svg viewBox="0 0 160 80" width="124"><path d="M35 68 H125 A22 22 0 0 0 128 25 A32 32 0 0 0 68 15 A26 26 0 0 0 32 32 A19 19 0 0 0 35 68 Z" fill="#fff"/></svg>
   </div>
-  <div class="cloud cloud-2" onclick="cloudSplash(event)">
-    <svg viewBox="0 0 160 80" width="102"><path d="M35 68 H125 A22 22 0 0 0 128 25 A32 32 0 0 0 68 15 A26 26 0 0 0 32 32 A19 19 0 0 0 35 68 Z" fill="#ffffff" stroke="#e1f5fe" stroke-width="4"/></svg>
+  <div class="cloud cloud-2" onclick="sfxSplash(event)">
+    <svg viewBox="0 0 160 80" width="100"><path d="M35 68 H125 A22 22 0 0 0 128 25 A32 32 0 0 0 68 15 A26 26 0 0 0 32 32 A19 19 0 0 0 35 68 Z" fill="#fff"/></svg>
   </div>
-  <div class="cloud cloud-3" onclick="cloudSplash(event)">
-    <svg viewBox="0 0 160 80" width="88"><path d="M35 68 H125 A22 22 0 0 0 128 25 A32 32 0 0 0 68 15 A26 26 0 0 0 32 32 A19 19 0 0 0 35 68 Z" fill="#ffffff" stroke="#e1f5fe" stroke-width="4"/></svg>
-  </div>
-
-  <div class="butterfly" onclick="tapButterfly(event)">
-    <svg viewBox="0 0 64 64" width="44" height="44">
-      <ellipse cx="20" cy="24" rx="14" ry="11" fill="#ff4081" stroke="#fff" stroke-width="2.5"/>
-      <ellipse cx="44" cy="24" rx="14" ry="11" fill="#ff4081" stroke="#fff" stroke-width="2.5"/>
-      <ellipse cx="22" cy="40" rx="10" ry="9" fill="#ffd600" stroke="#fff" stroke-width="2.5"/>
-      <ellipse cx="42" cy="40" rx="10" ry="9" fill="#ffd600" stroke="#fff" stroke-width="2.5"/>
-      <rect x="29" y="16" width="6" height="32" rx="3" fill="#4e342e"/>
-    </svg>
-  </div>
-
   <div class="meadow-hills">
     <div class="hill-back"></div>
     <div class="hill-front"></div>
   </div>
 </div>
 
-<!-- SCREEN 1: SPLASH SCREEN -->
+<!-- SCREEN 1: SPLASH -->
 <section id="screen-splash" class="screen active">
-  <div class="splash-stage" id="splash-stage"></div>
+  <div class="splash-row">
+    <img src="assets/images/chhota.png" alt="Chhota" class="clean-avatar-sm" style="--ring:#00bcd4;" onclick="sfxTap(); speakCharacter('chhota', 'चलो खेलते हैं रायना!')">
+    <img src="assets/images/rayna.png" alt="Rayna" class="clean-avatar" style="width:128px;height:128px;--ring:#ff4081;" onclick="sfxWin(); speakCharacter('rayna', 'मेरा नाम रायना है!')">
+    <img src="assets/images/dev.png" alt="Dev" class="clean-avatar-sm" style="--ring:#ff9800;" onclick="sfxBark(); speakCharacter('dev', 'भौ भौ! मैं देव हूँ!')">
+  </div>
   <div class="title-badge">
     <h1>RAYNA WONDER ISLAND</h1>
-    <p>हमारी प्यारी रायना की जादुई दुनिया</p>
+    <p>रायना की जादुई सीखने की दुनिया</p>
   </div>
   <button class="btn-3d btn-play" onclick="enterIsland()">
-    <svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
     <span>चलो खेलें रायना!</span>
   </button>
 </section>
 
-<!-- SCREEN 2: MAIN ISLAND HUB -->
+<!-- SCREEN 2: HUB -->
 <section id="screen-hub" class="screen">
   <div class="hud-bar">
-    <button class="hud-btn hud-sound" id="sound-toggle" onclick="toggleSound()" aria-label="Sound">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+    <button class="hud-btn hud-sound" id="sound-toggle" onclick="toggleSound()">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
     </button>
     <div class="hud-title">रायना वंडर आइलैंड</div>
-    <button class="hud-btn hud-party" onclick="triggerFamilyPlaytime()" title="फ़ैमिली ब्रेक">ब्रेक</button>
+    <button class="hud-pill-btn" onclick="triggerFamilyPlaytime()">फ़ैमिली ब्रेक</button>
     <div class="star-pill">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="#fff"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <span>★</span>
       <span id="hub-stars">0</span>
     </div>
   </div>
 
-  <!-- Live Companion Bar: Rayna Studying + Chhota, Mahi, Dev -->
   <div class="companion-bar">
-    <div class="comp-left" onclick="cheerRaynaIdentity(this)">
+    <div class="comp-left" onclick="sfxWin(); speakCharacter('rayna', 'मैं रायना हूँ, आओ साथ पढ़ते और खेलते हैं!')">
       <img src="assets/images/rayna.png" alt="Rayna">
       <div class="comp-text">
         <h4>रायना (RAYNA)</h4>
@@ -1077,29 +845,25 @@
       </div>
     </div>
     <div class="comp-pals">
-      <img src="assets/images/chhota.png" alt="Chhota" onclick="tapKidPal('छोटा', 'छोटा तुम्हारे साथ खेल रही है रायना!', this)">
-      <img src="assets/images/mahi.png" alt="Mahi" onclick="tapKidPal('माही', 'माही बोल रही है, शाबाश रायना!', this)">
-      <img src="assets/images/dev.png" alt="Dev" onclick="playBark(); tapKidPal('देव', 'भौ भौ! देव बोल रहा है, चलो खेलें रायना!', this)">
+      <img src="assets/images/chhota.png" alt="Chhota" onclick="sfxTap(); speakCharacter('chhota', 'छोटा तुम्हारे साथ खेल रही है रायना!')">
+      <img src="assets/images/mahi.png" alt="Mahi" onclick="sfxTap(); speakCharacter('mahi', 'माही बोल रही है, शाबाश रायना!')">
+      <img src="assets/images/dev.png" alt="Dev" onclick="sfxBark(); speakCharacter('dev', 'भौ भौ! देव बोल रहा है, चलो रायना!')">
     </div>
   </div>
 
   <div class="scroll-body">
     <div class="island-grid">
-      <!-- 1. Name Bonding Magic -->
       <div class="portal-card p-name" onclick="openZone('myname')">
-        <div class="portal-art">
-          <img src="assets/images/rayna.png" style="width:68px;height:68px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,0.3);">
-        </div>
+        <img src="assets/images/rayna.png" alt="Rayna" class="clean-avatar-sm" style="--ring:#fff;">
         <div>
           <h2>मेरा नाम: रायना (RAYNA)</h2>
-          <span>अपना नाम चमकाओ • खेल-खेल में सीखो</span>
+          <span>स्कूल वाला नाम खेल-खेल में सीखो</span>
         </div>
       </div>
 
-      <!-- 2. ABC Forest -->
       <div class="portal-card p-abc" onclick="openZone('abc')">
         <div class="portal-art">
-          <svg viewBox="0 0 100 100" width="68" height="68">
+          <svg viewBox="0 0 100 100" width="66" height="66">
             <rect x="10" y="14" width="44" height="44" rx="12" fill="#ffeb3b" stroke="#fff" stroke-width="4" transform="rotate(-10 32 36)"/>
             <text x="23" y="47" font-size="30" font-weight="900" fill="#d81b60">A</text>
             <rect x="46" y="40" width="44" height="44" rx="12" fill="#ff4081" stroke="#fff" stroke-width="4" transform="rotate(8 68 62)"/>
@@ -1110,10 +874,9 @@
         <span>A से Z तक</span>
       </div>
 
-      <!-- 3. Hindi Varnamala -->
       <div class="portal-card p-hindi" onclick="openZone('hindi')">
         <div class="portal-art">
-          <svg viewBox="0 0 100 100" width="68" height="68">
+          <svg viewBox="0 0 100 100" width="66" height="66">
             <circle cx="50" cy="50" r="40" fill="#fff3e0" stroke="#fff" stroke-width="5"/>
             <text x="50" y="65" text-anchor="middle" font-size="46" font-weight="900" fill="#e65100">अ</text>
           </svg>
@@ -1122,10 +885,9 @@
         <span>अ से ज्ञ तक</span>
       </div>
 
-      <!-- 4. Numbers 1-100 -->
       <div class="portal-card p-num" onclick="openZone('numbers')">
         <div class="portal-art">
-          <svg viewBox="0 0 100 100" width="68" height="68">
+          <svg viewBox="0 0 100 100" width="66" height="66">
             <polygon points="50,8 62,36 92,38 68,58 76,88 50,72 24,88 32,58 8,38 38,36" fill="#ffeb3b" stroke="#fff" stroke-width="4"/>
             <text x="50" y="61" text-anchor="middle" font-size="28" font-weight="900" fill="#004d40">123</text>
           </svg>
@@ -1134,10 +896,9 @@
         <span>1 से 100 तक</span>
       </div>
 
-      <!-- 5. Jungle Safari -->
       <div class="portal-card p-safari" onclick="openZone('safari')">
         <div class="portal-art">
-          <svg viewBox="0 0 100 100" width="68" height="68">
+          <svg viewBox="0 0 100 100" width="66" height="66">
             <circle cx="50" cy="54" r="34" fill="#ff9800" stroke="#fff" stroke-width="4"/>
             <circle cx="50" cy="54" r="24" fill="#ffe082"/>
             <circle cx="40" cy="50" r="4" fill="#3e2723"/><circle cx="60" cy="50" r="4" fill="#3e2723"/>
@@ -1148,10 +909,9 @@
         <span>जानवर, फल, सब्ज़ी</span>
       </div>
 
-      <!-- 6. Family Quiz -->
       <div class="portal-card p-family" onclick="openZone('family')">
         <div class="portal-art">
-          <svg viewBox="0 0 100 100" width="68" height="68">
+          <svg viewBox="0 0 100 100" width="66" height="66">
             <polygon points="50,10 92,46 8,46" fill="#ffeb3b" stroke="#fff" stroke-width="4"/>
             <rect x="18" y="46" width="64" height="44" rx="8" fill="#fff3e0" stroke="#fff" stroke-width="4"/>
             <path d="M40 90 V62 A10 10 0 0 1 60 62 V90 Z" fill="#ff5722" stroke="#fff" stroke-width="3"/>
@@ -1161,10 +921,9 @@
         <span>पहचानो कौन?</span>
       </div>
 
-      <!-- 7. Balloon & Piano -->
       <div class="portal-card p-game" onclick="openZone('carnival')">
         <div class="portal-art">
-          <svg viewBox="0 0 100 100" width="68" height="68">
+          <svg viewBox="0 0 100 100" width="66" height="66">
             <ellipse cx="38" cy="40" rx="22" ry="27" fill="#ff4081" stroke="#fff" stroke-width="3"/>
             <ellipse cx="64" cy="48" rx="20" ry="25" fill="#00e5ff" stroke="#fff" stroke-width="3"/>
           </svg>
@@ -1176,16 +935,16 @@
   </div>
 </section>
 
-<!-- SCREEN 3: DYNAMIC LEARNING ZONE -->
+<!-- SCREEN 3: ZONE -->
 <section id="screen-zone" class="screen">
   <div class="hud-bar">
-    <button class="hud-btn hud-home" onclick="goHub()" aria-label="Home">
+    <button class="hud-btn hud-home" onclick="goHub()">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
     </button>
     <div class="hud-title" id="zone-title">ज़ोन</div>
-    <button class="hud-btn hud-party" onclick="triggerCaretakingBreak()" title="केयर ब्रेक">जूस</button>
+    <button class="hud-pill-btn" onclick="triggerCaretakingBreak()">केयर ब्रेक</button>
     <div class="star-pill">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="#fff"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <span>★</span>
       <span id="zone-stars">0</span>
     </div>
   </div>
@@ -1193,132 +952,281 @@
   <div id="zone-content" class="scroll-body"></div>
 </section>
 
-<!-- AUTOMATIC CARETAKING BREAK OVERLAY (Elders Walk Out with 1 Changing Treat!) -->
+<!-- AUTOMATIC CARETAKING BREAK -->
 <div class="overlay-stage" id="care-overlay">
-  <div class="speech-cloud" id="care-speech">देखो घर से कौन आ रहा है!</div>
-  <div class="care-scene">
-    <div class="mini-house">
-      <div class="mh-roof"></div>
-      <div class="mh-wall">
-        <div class="mh-door-frame" id="care-door">
-          <div class="mh-door-leaf"></div>
-        </div>
+  <div class="speech-cloud" id="care-speech">घर से कोई आ रहा है...</div>
+  <div class="care-center">
+    <div class="care-pair">
+      <div class="care-person-card">
+        <img src="assets/images/rayna.png" alt="Rayna" class="clean-avatar-sm" style="--ring:#ff4081;">
+        <span>रायना</span>
       </div>
+      <div class="care-person-card" id="care-elder-card"></div>
     </div>
-
-    <!-- Rayna on Left Studying/Waiting -->
-    <div class="rayna-receiver" id="care-rayna-slot"></div>
-
-    <!-- Walking Elder + Changing Treat -->
-    <div class="elder-actor" id="elder-actor">
-      <div class="treat-item-btn" id="care-treat-btn" onclick="consumeCareTreat()">
-        <div class="treat-art" id="care-treat-art"></div>
-        <div class="treat-lbl" id="care-treat-lbl">जूस</div>
-      </div>
-      <div id="care-elder-slot"></div>
+    <div class="treat-item-btn" id="care-treat-btn" onclick="consumeCareTreat()">
+      <div class="treat-art" id="care-treat-art"></div>
+      <div class="treat-lbl" id="care-treat-lbl">जूस</div>
     </div>
   </div>
-  <button class="btn-3d btn-gold" id="care-skip-btn" onclick="endCaretakingBreak()">आगे खेलें</button>
+  <button class="btn-3d btn-gold" onclick="endCaretakingBreak()">आगे खेलें</button>
 </div>
 
-<!-- 5-MINUTE FULL FAMILY PLAYTIME BREAK OVERLAY (Rayna Walks to Door & Brings Everyone Out!) -->
+<!-- 5-MINUTE FULL FAMILY PLAYTIME BREAK -->
 <div class="overlay-stage" id="party-overlay">
-  <div class="speech-cloud" id="party-speech">ब्रेक टाइम! रायना सबको घर से बुलाने जा रही है!</div>
-  <div class="party-lawn">
-    <div class="mini-house" style="bottom: 185px; transform: translateX(-50%) scale(0.86);">
-      <div class="mh-roof"></div>
-      <div class="mh-wall">
-        <div class="mh-door-frame" id="party-door">
-          <div class="mh-door-leaf"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Bouncing Rainbow Ball to Play with Family -->
-    <div class="party-ball" id="party-ball" style="display:none;" onclick="kickPartyBall()">
-      <svg viewBox="0 0 100 100" width="64" height="64">
-        <circle cx="50" cy="50" r="42" fill="#29b6f6" stroke="#fff" stroke-width="5"/>
-        <path d="M14 36 Q50 58 86 36" stroke="#ffeb3b" stroke-width="9" fill="none"/>
-        <path d="M14 64 Q50 42 86 64" stroke="#ff4081" stroke-width="9" fill="none"/>
-        <circle cx="50" cy="50" r="12" fill="#fff"/>
-      </svg>
-    </div>
-
-    <!-- All Family Members Come Out Together -->
-    <div class="party-crowd" id="party-crowd"></div>
-
-    <!-- Rayna Walking to Door then Playing -->
-    <div class="party-rayna-walker" id="party-rayna-walker"></div>
+  <div class="speech-cloud" id="party-speech">ब्रेक टाइम! रायना सबको बुला रही है!</div>
+  <div class="party-body">
+    <button class="party-status-badge" id="party-call-btn" onclick="runPartyCallSequence()">रायना दरवाज़े पर जाकर सबको बुलाएगी</button>
+    <div class="party-grid" id="party-grid"></div>
   </div>
-
   <div style="display:flex;align-items:center;gap:12px;z-index:25;">
     <div class="party-timer-pill" id="party-timer-lbl">01:30</div>
-    <button class="btn-3d btn-pink" onclick="endFamilyPlaytime()">वापस पढ़ाई पर चलें</button>
+    <button class="btn-3d btn-pink" onclick="endFamilyPlaytime()">वापस पढ़ाई पर</button>
   </div>
 </div>
 
-<!-- SPOTLIGHT MODAL -->
+<!-- SPOTLIGHT -->
 <div class="spotlight-modal" id="spotlight" onclick="closeSpotlight()">
   <div class="spotlight-box" onclick="event.stopPropagation()">
     <div class="spotlight-visual" id="sp-visual"></div>
     <h2 id="sp-title"></h2>
     <p id="sp-sub"></p>
-    <button class="btn-3d btn-play" style="padding:11px 28px;font-size:1.08rem;" onclick="closeSpotlight()">शाबाश रायना!</button>
+    <button class="btn-3d btn-play" style="padding:11px 28px;font-size:1.05rem;" onclick="closeSpotlight()">शाबाश रायना!</button>
   </div>
 </div>
 
 <script>
-/* =========================================
-   1. AUDIO, SPEECH & TIME-OF-DAY GREETING
-========================================= */
+/* =========================================================
+   1. NATIVE CAPACITOR TTS + BROWSER FALLBACK + REALISTIC SFX
+========================================================= */
 let audioCtx = null;
 let soundOn = true;
 let stars = 0;
+
+function getNativeTTS() {
+  try {
+    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech) {
+      return window.Capacitor.Plugins.TextToSpeech;
+    }
+  } catch (e) {}
+  return null;
+}
 
 function initAudio() {
   if (!audioCtx) {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (AC) audioCtx = new AC();
   }
-  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
+  }
 }
 
-function playTone(freq, dur = 0.18, type = 'sine', vol = 0.22) {
-  if (!soundOn) return;
-  initAudio();
-  if (!audioCtx) return;
-  const o = audioCtx.createOscillator();
-  const g = audioCtx.createGain();
-  o.type = type;
-  o.frequency.setValueAtTime(freq, audioCtx.currentTime);
-  g.gain.setValueAtTime(vol, audioCtx.currentTime);
-  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-  o.connect(g);
-  g.connect(audioCtx.destination);
-  o.start();
-  o.stop(audioCtx.currentTime + dur);
+function makeNoiseBuffer(durationSec) {
+  if (!audioCtx) return null;
+  const len = Math.floor(audioCtx.sampleRate * durationSec);
+  const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+  return buf;
 }
 
-function playPop() { playTone(520, 0.11, 'triangle', 0.25); setTimeout(() => playTone(880, 0.1, 'sine', 0.2), 45); }
-function playWin() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.22, 'triangle', 0.24), i * 90)); }
-function playBark() { playTone(340, 0.09, 'sawtooth', 0.18); setTimeout(() => playTone(260, 0.12, 'sawtooth', 0.16), 95); }
-function playGulp() { [420, 560, 470, 690, 950].forEach((f, i) => setTimeout(() => playTone(f, 0.11, 'triangle', 0.22), i * 80)); }
-function playKnock() { playTone(180, 0.08, 'square', 0.16); setTimeout(() => playTone(180, 0.08, 'square', 0.16), 170); }
-function playSplash() { [740, 620, 880, 980].forEach((f, i) => setTimeout(() => playTone(f, 0.1, 'sine', 0.16), i * 55)); }
-
-function speakNow(text, lang = 'hi-IN') {
-  if (!soundOn || !('speechSynthesis' in window)) return;
-  try {
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang;
-    u.rate = 0.9;
-    u.pitch = 1.15;
-    window.speechSynthesis.speak(u);
-  } catch (e) {}
+/* Realistic Synthesized Sound Effects via Web Audio API */
+function sfxTap() {
+  if (!soundOn) return; initAudio(); if (!audioCtx) return;
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(520, audioCtx.currentTime);
+  o.frequency.exponentialRampToValueAtTime(780, audioCtx.currentTime + 0.08);
+  g.gain.setValueAtTime(0.18, audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
+  o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.09);
 }
 
-/* Time-appropriate warm greeting for a toddler (NO Namaste!) */
+function sfxWin() {
+  if (!soundOn) return; initAudio(); if (!audioCtx) return;
+  [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    const t = audioCtx.currentTime + idx * 0.09;
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.2, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+    o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + 0.22);
+  });
+}
+
+function sfxFootsteps(steps = 4) {
+  if (!soundOn) return; initAudio(); if (!audioCtx) return;
+  for (let i = 0; i < steps; i++) {
+    const t = audioCtx.currentTime + i * 0.24;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(145, t);
+    o.frequency.exponentialRampToValueAtTime(55, t + 0.11);
+    g.gain.setValueAtTime(0.28, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+    o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + 0.12);
+  }
+}
+
+function sfxDoorOpen() {
+  if (!soundOn) return; initAudio(); if (!audioCtx) return;
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  const t = audioCtx.currentTime;
+  o.type = 'sawtooth';
+  o.frequency.setValueAtTime(120, t);
+  o.frequency.linearRampToValueAtTime(210, t + 0.22);
+  o.frequency.linearRampToValueAtTime(150, t + 0.42);
+  g.gain.setValueAtTime(0.11, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+  o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + 0.45);
+}
+
+function sfxKnock() {
+  if (!soundOn) return; initAudio(); if (!audioCtx) return;
+  [0, 0.18].forEach(d => {
+    const t = audioCtx.currentTime + d;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(190, t);
+    o.frequency.exponentialRampToValueAtTime(75, t + 0.09);
+    g.gain.setValueAtTime(0.32, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+    o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + 0.1);
+  });
+}
+
+function sfxEatDrink() {
+  if (!soundOn) return; initAudio(); if (!audioCtx) return;
+  [0, 0.16, 0.32, 0.48].forEach((d, idx) => {
+    const t = audioCtx.currentTime + d;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(280 + idx * 95, t);
+    o.frequency.exponentialRampToValueAtTime(620 + idx * 80, t + 0.12);
+    g.gain.setValueAtTime(0.22, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+    o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + 0.13);
+  });
+}
+
+function sfxBark() {
+  if (!soundOn) return; initAudio(); if (!audioCtx) return;
+  [0, 0.19].forEach(d => {
+    const t = audioCtx.currentTime + d;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(360, t);
+    o.frequency.exponentialRampToValueAtTime(190, t + 0.12);
+    g.gain.setValueAtTime(0.22, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+    o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + 0.13);
+  });
+}
+
+function sfxAnimalSound(key) {
+  if (!soundOn) return; initAudio(); if (!audioCtx) return;
+  const t = audioCtx.currentTime;
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  if (key === 'lion') {
+    const nb = audioCtx.createBufferSource();
+    nb.buffer = makeNoiseBuffer(0.95);
+    const flt = audioCtx.createBiquadFilter();
+    flt.type = 'lowpass';
+    flt.frequency.setValueAtTime(260, t);
+    flt.frequency.linearRampToValueAtTime(95, t + 0.9);
+    const ng = audioCtx.createGain();
+    ng.gain.setValueAtTime(0.42, t);
+    ng.gain.exponentialRampToValueAtTime(0.001, t + 0.95);
+    nb.connect(flt); flt.connect(ng); ng.connect(audioCtx.destination);
+    nb.start(t); nb.stop(t + 0.95);
+    return;
+  }
+  if (key === 'cat') {
+    o.type = 'sine';
+    o.frequency.setValueAtTime(680, t);
+    o.frequency.linearRampToValueAtTime(860, t + 0.18);
+    o.frequency.linearRampToValueAtTime(540, t + 0.45);
+    g.gain.setValueAtTime(0.2, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.48);
+    o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + 0.48);
+  } else if (key === 'cow') {
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(165, t);
+    o.frequency.linearRampToValueAtTime(190, t + 0.25);
+    o.frequency.linearRampToValueAtTime(135, t + 0.7);
+    g.gain.setValueAtTime(0.18, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.72);
+    o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + 0.72);
+  } else {
+    sfxWin();
+  }
+}
+
+function sfxSplash(e) {
+  if (e) e.stopPropagation();
+  if (e) spawnBurst(e.clientX, e.clientY, 20);
+  if (!soundOn) return; initAudio(); if (!audioCtx) return;
+  const nb = audioCtx.createBufferSource();
+  nb.buffer = makeNoiseBuffer(0.35);
+  const flt = audioCtx.createBiquadFilter();
+  flt.type = 'bandpass';
+  flt.frequency.setValueAtTime(1200, audioCtx.currentTime);
+  const ng = audioCtx.createGain();
+  ng.gain.setValueAtTime(0.2, audioCtx.currentTime);
+  ng.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+  nb.connect(flt); flt.connect(ng); ng.connect(audioCtx.destination);
+  nb.start(); nb.stop(audioCtx.currentTime + 0.35);
+}
+
+/* Voice Profiles per Character */
+const VOICE_PROFILES = {
+  rayna:        { pitch: 1.28, rate: 0.96, lang: 'hi-IN' },
+  chhota:       { pitch: 1.35, rate: 1.0,  lang: 'hi-IN' },
+  mahi:         { pitch: 1.25, rate: 0.96, lang: 'hi-IN' },
+  mamma:        { pitch: 1.16, rate: 0.9,  lang: 'hi-IN' },
+  daddy:        { pitch: 0.82, rate: 0.88, lang: 'hi-IN' },
+  dada:         { pitch: 0.76, rate: 0.84, lang: 'hi-IN' },
+  dadi:         { pitch: 1.08, rate: 0.86, lang: 'hi-IN' },
+  chhoti_mummy: { pitch: 1.18, rate: 0.92, lang: 'hi-IN' },
+  chhoti_bua:   { pitch: 1.15, rate: 0.92, lang: 'hi-IN' },
+  dev:          { pitch: 1.1,  rate: 1.0,  lang: 'hi-IN' },
+  english:      { pitch: 1.12, rate: 0.92, lang: 'en-IN' }
+};
+
+async function speakText(text, profileKey = 'rayna') {
+  if (!soundOn || !text) return;
+  const prof = VOICE_PROFILES[profileKey] || VOICE_PROFILES.rayna;
+  const nativeTTS = getNativeTTS();
+  if (nativeTTS) {
+    try {
+      await nativeTTS.stop().catch(() => {});
+      await nativeTTS.speak({
+        text: text,
+        lang: prof.lang,
+        rate: prof.rate,
+        pitch: prof.pitch,
+        volume: 1.0
+      });
+      return;
+    } catch (e) {}
+  }
+  if ('speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = prof.lang;
+      u.rate = prof.rate;
+      u.pitch = prof.pitch;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+}
+
+function speakCharacter(charId, text) {
+  speakText(text, charId);
+}
+
 function getTimeGreeting() {
   const hr = new Date().getHours();
   if (hr >= 5 && hr < 12) return 'गुड मॉर्निंग मेरी प्यारी रायना';
@@ -1336,12 +1244,12 @@ function addStar(n = 1) {
 function toggleSound() {
   soundOn = !soundOn;
   document.getElementById('sound-toggle').style.opacity = soundOn ? '1' : '0.48';
-  if (soundOn) playPop();
+  if (soundOn) sfxTap();
 }
 
-/* =========================================
-   2. PARTICLE & TOUCH-ANYWHERE ENGINE
-========================================= */
+/* =========================================================
+   2. SPARKLE PARTICLES & TOUCH ANYWHERE
+========================================================= */
 const canvas = document.getElementById('fx-canvas');
 const ctx = canvas.getContext('2d');
 let particles = [];
@@ -1354,69 +1262,44 @@ resizeCanvas();
 function spawnBurst(x, y, count = 16) {
   for (let i = 0; i < count; i++) {
     const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
-    const speed = 2.5 + Math.random() * 6.5;
+    const speed = 2.5 + Math.random() * 6;
     particles.push({
       x, y,
       vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed - 1.5,
-      size: 5 + Math.random() * 7,
+      vy: Math.sin(angle) * speed - 1.2,
+      size: 5 + Math.random() * 6,
       color: palette[Math.floor(Math.random() * palette.length)],
-      life: 1,
-      shape: i % 2 === 0 ? 'star' : 'circle'
+      life: 1
     });
   }
 }
 
-function burstAtEl(el, count = 20) {
+function burstAtEl(el, count = 18) {
   const r = el.getBoundingClientRect();
   spawnBurst(r.left + r.width / 2, r.top + r.height / 2, count);
-}
-
-function drawStarShape(x, y, r, color, alpha) {
-  ctx.save();
-  ctx.globalAlpha = alpha;
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  for (let i = 0; i < 5; i++) {
-    const a = (i * 4 * Math.PI) / 5 - Math.PI / 2;
-    const px = x + Math.cos(a) * r;
-    const py = y + Math.sin(a) * r;
-    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-  }
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
 }
 
 function fxLoop() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   for (let i = particles.length - 1; i >= 0; i--) {
     const p = particles[i];
-    p.x += p.vx;
-    p.y += p.vy;
-    p.vy += 0.16;
-    p.life -= 0.024;
+    p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.life -= 0.025;
     if (p.life <= 0) { particles.splice(i, 1); continue; }
-    if (p.shape === 'star') drawStarShape(p.x, p.y, p.size, p.color, p.life);
-    else {
-      ctx.save();
-      ctx.globalAlpha = p.life;
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
+    ctx.save();
+    ctx.globalAlpha = p.life;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
   }
   requestAnimationFrame(fxLoop);
 }
 fxLoop();
 
 document.addEventListener('pointerdown', (e) => {
-  spawnBurst(e.clientX, e.clientY, 10);
-  if (e.target === document.body || e.target.classList.contains('world-bg')) {
-    playTone(660 + Math.random() * 280, 0.1, 'sine', 0.14);
-  }
+  spawnBurst(e.clientX, e.clientY, 9);
+  if (e.target === document.body || e.target.classList.contains('world-bg')) sfxTap();
 });
 
 let isNight = false;
@@ -1424,118 +1307,70 @@ function toggleDayNight(e) {
   e.stopPropagation();
   isNight = !isNight;
   document.body.classList.toggle('night-mode', isNight);
-  playWin();
-  spawnBurst(e.clientX, e.clientY, 26);
-  speakNow(isNight ? 'अरे वाह रायना! रात हो गई, तारे चमक गए!' : 'गुड मॉर्निंग रायना! सूरज निकल आया!', 'hi-IN');
-}
-function cloudSplash(e) {
-  e.stopPropagation();
-  playSplash();
-  spawnBurst(e.clientX, e.clientY, 22);
-  speakNow('छम छम बारिश आई रायना!', 'hi-IN');
-}
-function tapButterfly(e) {
-  e.stopPropagation();
-  playWin();
+  sfxWin();
   spawnBurst(e.clientX, e.clientY, 24);
-  addStar(1);
-  speakNow('तितली रानी उड़ चली रायना!', 'hi-IN');
+  speakText(isNight ? 'रात हो गई रायना, तारे चमक गए!' : 'गुड मॉर्निंग रायना, सूरज निकल आया!', 'rayna');
 }
 
-/* =========================================
-   3. 3D-SHADED CHARACTER RIG BUILDER
-========================================= */
-function buildCharRig(img, label, outfitColor = '#ff4081', ringColor = '#ffd600', animClass = 'idle', withCrown = false) {
-  const crownSvg = withCrown ? `<svg class="char-crown" viewBox="0 0 60 36"><polygon points="6,32 10,8 22,20 30,4 38,20 50,8 54,32" fill="#ffd600" stroke="#fff" stroke-width="3"/><circle cx="30" cy="18" r="3.5" fill="#ff1744"/></svg>` : '';
-  return `
-    <div class="char-rig ${animClass}" style="--ring:${ringColor};">
-      <div class="char-head-wrap">
-        ${crownSvg}
-        <img src="${img}" alt="${label}" class="char-head">
-      </div>
-      <svg class="char-body-svg" viewBox="0 0 80 68">
-        <defs>
-          <linearGradient id="g_${label.replace(/\s/g,'')}" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="${outfitColor}"/>
-            <stop offset="100%" stop-color="#311b92"/>
-          </linearGradient>
-        </defs>
-        <g class="char-arm-l">
-          <path d="M24 16 Q8 24 12 38" stroke="#ffcc80" stroke-width="9" stroke-linecap="round" fill="none"/>
-        </g>
-        <g class="char-arm-r">
-          <path d="M56 16 Q72 24 68 38" stroke="#ffcc80" stroke-width="9" stroke-linecap="round" fill="none"/>
-        </g>
-        <path d="M24 12 H56 L62 48 Q40 54 18 48 Z" fill="${outfitColor}" stroke="#fff" stroke-width="3"/>
-        <rect x="26" y="48" width="10" height="16" rx="5" fill="#37474f"/>
-        <rect x="44" y="48" width="10" height="16" rx="5" fill="#37474f"/>
-      </svg>
-      <div class="char-tag">${label}</div>
-    </div>
-  `;
-}
-
-/* =========================================
-   4. FAMILY ROLES (ELDERS vs KIDS) & TREATS
-========================================= */
-/* ONLY Elders walk out during Caretaking Break! Rayna, Chhota, Mahi & Dev are Kids/Pet! */
+/* =========================================================
+   3. FAMILY & TREATS DATA
+========================================================= */
 const ELDERS = [
-  { id: 'mamma', name: 'मम्मा', img: 'assets/images/mamma.png', verb: 'लाई हैं', color: '#e91e63', line: 'मम्मा तुम्हारे लिए' },
-  { id: 'daddy', name: 'डैडी', img: 'assets/images/daddy.png', verb: 'लाए हैं', color: '#1e88e5', line: 'डैडी तुम्हारे लिए' },
-  { id: 'dada', name: 'दादा जी', img: 'assets/images/dada.png', verb: 'लाए हैं', color: '#8d6e63', line: 'दादा जी तुम्हारे लिए' },
-  { id: 'dadi', name: 'दादी जी', img: 'assets/images/dadi.png', verb: 'लाई हैं', color: '#ab47bc', line: 'दादी जी तुम्हारे लिए' },
-  { id: 'chhoti_mummy', name: 'छोटी मम्मी', img: 'assets/images/chhoti_mummy.png', verb: 'लाई हैं', color: '#00acc1', line: 'छोटी मम्मी तुम्हारे लिए' },
-  { id: 'chhoti_bua', name: 'छोटी बुआ', img: 'assets/images/chhoti_bua.png', verb: 'लाई हैं', color: '#ff7043', line: 'छोटी बुआ तुम्हारे लिए' }
+  { id: 'mamma',        name: 'मम्मा',        img: 'assets/images/mamma.png',        verb: 'लाई हैं', line: 'मम्मा तुम्हारे लिए' },
+  { id: 'daddy',        name: 'डैडी',        img: 'assets/images/daddy.png',        verb: 'लाए हैं', line: 'डैडी तुम्हारे लिए' },
+  { id: 'dada',         name: 'दादा जी',     img: 'assets/images/dada.png',         verb: 'लाए हैं', line: 'दादा जी तुम्हारे लिए' },
+  { id: 'dadi',         name: 'दादी जी',     img: 'assets/images/dadi.png',         verb: 'लाई हैं', line: 'दादी जी तुम्हारे लिए' },
+  { id: 'chhoti_mummy', name: 'छोटी मम्मी', img: 'assets/images/chhoti_mummy.png', verb: 'लाई हैं', line: 'छोटी मम्मी तुम्हारे लिए' },
+  { id: 'chhoti_bua',   name: 'छोटी बुआ',   img: 'assets/images/chhoti_bua.png',   verb: 'लाई हैं', line: 'छोटी बुआ तुम्हारे लिए' }
 ];
 
 const ALL_FAMILY = [
-  { id: 'rayna', name: 'रायना', img: 'assets/images/rayna.png', line: 'ये तो हमारी प्यारी बिटिया रायना है!' },
-  { id: 'mamma', name: 'मम्मा', img: 'assets/images/mamma.png', line: 'प्यारी मम्मा, रायना की सबसे अच्छी दोस्त!' },
-  { id: 'daddy', name: 'डैडी', img: 'assets/images/daddy.png', line: 'सुपरहीरो डैडी!' },
-  { id: 'dada', name: 'दादा जी', img: 'assets/images/dada.png', line: 'प्यारे दादा जी!' },
-  { id: 'dadi', name: 'दादी जी', img: 'assets/images/dadi.png', line: 'प्यारी दादी जी!' },
-  { id: 'chhoti_mummy', name: 'छोटी मम्मी', img: 'assets/images/chhoti_mummy.png', line: 'प्यारी छोटी मम्मी!' },
-  { id: 'chhoti_bua', name: 'छोटी बुआ', img: 'assets/images/chhoti_bua.png', line: 'प्यारी छोटी बुआ जी!' },
-  { id: 'chhota', name: 'छोटा', img: 'assets/images/chhota.png', line: 'क्यूट छोटी बहन छोटा!' },
-  { id: 'mahi', name: 'माही', img: 'assets/images/mahi.png', line: 'प्यारी माही!' },
-  { id: 'dev', name: 'देव', img: 'assets/images/dev.png', line: 'भौ भौ! प्यारा देव!' }
+  { id: 'rayna',        name: 'रायना',        img: 'assets/images/rayna.png',        line: 'ये हमारी प्यारी बिटिया रायना है!' },
+  { id: 'mamma',        name: 'मम्मा',        img: 'assets/images/mamma.png',        line: 'प्यारी मम्मा, रायना की सबसे अच्छी दोस्त!' },
+  { id: 'daddy',        name: 'डैडी',        img: 'assets/images/daddy.png',        line: 'डैडी बोल रहे हैं, शाबाश रायना!' },
+  { id: 'dada',         name: 'दादा जी',     img: 'assets/images/dada.png',         line: 'दादा जी प्यार दे रहे हैं, बहुत बढ़िया रायना!' },
+  { id: 'dadi',         name: 'दादी जी',     img: 'assets/images/dadi.png',         line: 'दादी जी बोल रही हैं, चलो खेलें रायना!' },
+  { id: 'chhoti_mummy', name: 'छोटी मम्मी', img: 'assets/images/chhoti_mummy.png', line: 'छोटी मम्मी बोल रही हैं, वाह रायना!' },
+  { id: 'chhoti_bua',   name: 'छोटी बुआ',   img: 'assets/images/chhoti_bua.png',   line: 'छोटी बुआ बोल रही हैं, शाबाश रायना!' },
+  { id: 'chhota',       name: 'छोटा',        img: 'assets/images/chhota.png',       line: 'छोटा तुम्हारे साथ खेल रही है रायना!' },
+  { id: 'mahi',         name: 'माही',        img: 'assets/images/mahi.png',         line: 'माही बोल रही है, चलो खेलते हैं रायना!' },
+  { id: 'dev',          name: 'देव',          img: 'assets/images/dev.png',          line: 'भौ भौ! देव बोल रहा है, चलो रायना!' }
 ];
 
 const TREATS = [
   {
-    id: 'juice', name: 'ठंडा जूस', action: 'पी लो', done: 'गट गट गट! वाह रायना, जूस बहुत मीठा था! शाबाश!',
-    svg: `<svg viewBox="0 0 100 100"><path d="M58 10 L50 38" stroke="#ff1744" stroke-width="6" stroke-linecap="round"/><path d="M26 30 H74 L66 88 H34 Z" fill="#ff9100" stroke="#fff" stroke-width="4"/><path d="M30 44 H70 L66 84 H34 Z" fill="#ff6d00"/><circle cx="70" cy="30" r="12" fill="#ffd600" stroke="#ff6d00" stroke-width="3"/></svg>`
+    id: 'juice', name: 'ठंडा जूस', action: 'पी लो', done: 'वाह रायना, जूस पीकर मज़ा आ गया! शाबाश!',
+    svg: `<svg viewBox="0 0 100 100"><defs><linearGradient id="jg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffd54f"/><stop offset="100%" stop-color="#ff6d00"/></linearGradient></defs><path d="M58 10 L50 36" stroke="#ff1744" stroke-width="6" stroke-linecap="round"/><path d="M26 30 H74 L66 88 H34 Z" fill="url(#jg)" stroke="#fff" stroke-width="4"/></svg>`
   },
   {
-    id: 'milk', name: 'ताज़ा दूध', action: 'पी लो', done: 'गट गट गट! दूध पीने से रायना सुपर स्ट्रांग बन गई! शाबाश!',
-    svg: `<svg viewBox="0 0 100 100"><path d="M26 26 H74 L68 88 H32 Z" fill="#e1f5fe" stroke="#0288d1" stroke-width="4"/><path d="M30 36 H70 L66 84 H34 Z" fill="#ffffff"/><ellipse cx="50" cy="36" rx="20" ry="5" fill="#b3e5fc"/><circle cx="44" cy="58" r="3" fill="#0288d1"/><circle cx="56" cy="58" r="3" fill="#0288d1"/><path d="M44 68 Q50 74 56 68" stroke="#0288d1" stroke-width="3" fill="none"/></svg>`
+    id: 'milk', name: 'ताज़ा दूध', action: 'पी लो', done: 'शाबाश रायना! दूध पीने से ताक़त आ गई!',
+    svg: `<svg viewBox="0 0 100 100"><path d="M26 24 H74 L68 88 H32 Z" fill="#ffffff" stroke="#0288d1" stroke-width="4"/><ellipse cx="50" cy="28" rx="22" ry="6" fill="#e1f5fe" stroke="#0288d1" stroke-width="2"/></svg>`
   },
   {
-    id: 'water', name: 'ठंडा पानी', action: 'पी लो', done: 'आहा! ठंडा पानी पीकर रायना को मज़ा आ गया! शाबाश!',
-    svg: `<svg viewBox="0 0 100 100"><path d="M28 24 H72 L66 88 H34 Z" fill="#b3e5fc" stroke="#fff" stroke-width="4"/><path d="M32 42 Q50 34 68 42 L65 84 H35 Z" fill="#29b6f6"/><circle cx="44" cy="60" r="4" fill="#fff" opacity="0.7"/><circle cx="56" cy="70" r="3" fill="#fff" opacity="0.7"/></svg>`
+    id: 'water', name: 'ठंडा पानी', action: 'पी लो', done: 'बहुत बढ़िया रायना! ठंडा पानी पी लिया!',
+    svg: `<svg viewBox="0 0 100 100"><path d="M28 24 H72 L66 88 H34 Z" fill="#29b6f6" stroke="#fff" stroke-width="4"/><ellipse cx="50" cy="28" rx="21" ry="6" fill="#b3e5fc"/></svg>`
   },
   {
-    id: 'laddu', name: 'मीठा लड्डू', action: 'खा लो', done: 'यम्मी! मीठा लड्डू खा लिया रायना ने! बहुत बढ़िया!',
-    svg: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="78" rx="38" ry="12" fill="#ef5350" stroke="#fff" stroke-width="3"/><circle cx="50" cy="52" r="26" fill="#ff9800" stroke="#ffe082" stroke-width="4"/><circle cx="42" cy="44" r="3" fill="#fff59d"/><circle cx="58" cy="48" r="3" fill="#fff59d"/><ellipse cx="50" cy="30" rx="7" ry="4" fill="#00c853"/></svg>`
+    id: 'laddu', name: 'मीठा लड्डू', action: 'खा लो', done: 'शाबाश रायना! मीठा लड्डू खा लिया!',
+    svg: `<svg viewBox="0 0 100 100"><defs><radialGradient id="lg" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#ffe082"/><stop offset="100%" stop-color="#ef6c00"/></radialGradient></defs><circle cx="50" cy="52" r="30" fill="url(#lg)" stroke="#fff" stroke-width="4"/></svg>`
   },
   {
-    id: 'mango', name: 'मीठा आम', action: 'खा लो', done: 'आहा! रसीला आम खा लिया रायना ने! शाबाश!',
-    svg: `<svg viewBox="0 0 100 100"><path d="M46 20 C72 22 84 46 72 72 C62 88 34 88 26 70 C18 50 28 20 46 20 Z" fill="#ffb300" stroke="#fff" stroke-width="4"/><ellipse cx="60" cy="18" rx="12" ry="5" fill="#43a047" transform="rotate(18 60 18)"/></svg>`
+    id: 'mango', name: 'मीठा आम', action: 'खा लो', done: 'वाह रायना! मीठा आम खा लिया!',
+    svg: `<svg viewBox="0 0 100 100"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffee58"/><stop offset="100%" stop-color="#ff6f00"/></linearGradient></defs><path d="M46 20 C72 22 84 46 72 72 C62 88 34 88 26 70 C18 50 28 20 46 20 Z" fill="url(#mg)" stroke="#fff" stroke-width="4"/><ellipse cx="60" cy="18" rx="12" ry="5" fill="#43a047" transform="rotate(18 60 18)"/></svg>`
   },
   {
-    id: 'apple', name: 'लाल सेब', action: 'खा लो', done: 'कड़-कड़! लाल सेब खाकर रायना की सेहत बन गई!',
-    svg: `<svg viewBox="0 0 100 100"><path d="M50 26 C30 20 16 38 22 64 C28 84 42 88 50 82 C58 88 72 84 78 64 C84 38 70 20 50 26 Z" fill="#ff1744" stroke="#fff" stroke-width="3"/><path d="M50 26 Q54 12 66 14" stroke="#5d4037" stroke-width="5" fill="none"/><ellipse cx="62" cy="18" rx="10" ry="5" fill="#00e676" transform="rotate(-20 62 18)"/></svg>`
+    id: 'apple', name: 'लाल सेब', action: 'खा लो', done: 'शाबाश रायना! लाल सेब खाकर मज़बूत बन गई!',
+    svg: `<svg viewBox="0 0 100 100"><defs><radialGradient id="ag" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#ff5252"/><stop offset="100%" stop-color="#b71c1c"/></radialGradient></defs><path d="M50 26 C30 20 16 38 22 64 C28 84 42 88 50 82 C58 88 72 84 78 64 C84 38 70 20 50 26 Z" fill="url(#ag)" stroke="#fff" stroke-width="3"/><path d="M50 26 Q54 12 66 14" stroke="#5d4037" stroke-width="5" fill="none"/><ellipse cx="62" cy="18" rx="10" ry="5" fill="#00e676" transform="rotate(-20 62 18)"/></svg>`
   }
 ];
 
-/* =========================================
-   5. AUTOMATIC CARETAKING BREAK + 5-MINUTE FAMILY PLAYTIME BREAK
-========================================= */
+/* =========================================================
+   4. AUTOMATIC CARETAKING BREAK & 5-MINUTE FAMILY BREAK
+========================================================= */
 let learnTapsSinceCare = 0;
 let elderIdx = 0;
 let treatIdx = 0;
 let activeCareTreat = null;
-let careBusy = false;
 
 let fiveMinInterval = null;
 let partyCountdown = null;
@@ -1543,14 +1378,11 @@ let partySecondsLeft = 90;
 
 function startFiveMinuteScheduler() {
   if (fiveMinInterval) clearInterval(fiveMinInterval);
-  // Every 5 minutes (300,000 ms), Rayna automatically walks to the house door & brings ALL family out!
   fiveMinInterval = setInterval(() => {
     const careOpen = document.getElementById('care-overlay').classList.contains('show');
     const partyOpen = document.getElementById('party-overlay').classList.contains('show');
     const splashOpen = document.getElementById('screen-splash').classList.contains('active');
-    if (!careOpen && !partyOpen && !splashOpen) {
-      triggerFamilyPlaytime();
-    }
+    if (!careOpen && !partyOpen && !splashOpen) triggerFamilyPlaytime();
   }, 300000);
 }
 
@@ -1562,175 +1394,113 @@ function recordLearningAction() {
       if (!document.getElementById('party-overlay').classList.contains('show')) {
         triggerCaretakingBreak();
       }
-    }, 900);
+    }, 1100);
   }
 }
 
-/* --- AUTOMATIC CARETAKING BREAK --- */
 function triggerCaretakingBreak() {
-  if (careBusy) return;
-  careBusy = true;
   closeSpotlight();
-
-  const elder = ELDERS[elderIdx % ELDERS.length];
-  elderIdx++;
-  const treat = TREATS[treatIdx % TREATS.length];
-  treatIdx++;
+  const elder = ELDERS[elderIdx % ELDERS.length]; elderIdx++;
+  const treat = TREATS[treatIdx % TREATS.length]; treatIdx++;
   activeCareTreat = treat;
 
   const overlay = document.getElementById('care-overlay');
-  const door = document.getElementById('care-door');
-  const actor = document.getElementById('elder-actor');
-  const treatBtn = document.getElementById('care-treat-btn');
   const speech = document.getElementById('care-speech');
+  const treatBtn = document.getElementById('care-treat-btn');
 
-  door.classList.remove('open');
-  actor.classList.remove('arrived', 'leaving');
-  treatBtn.classList.remove('flying', 'finished');
-
-  document.getElementById('care-rayna-slot').innerHTML = buildCharRig('assets/images/rayna.png', 'रायना', '#ff4081', '#ffd600', 'idle', true);
-  document.getElementById('care-elder-slot').innerHTML = buildCharRig(elder.img, elder.name, elder.color, '#fff', 'walking', false);
+  treatBtn.classList.remove('finished');
+  document.getElementById('care-elder-card').innerHTML = `
+    <img src="${elder.img}" alt="${elder.name}" class="clean-avatar-sm" style="--ring:#ff9800;">
+    <span>${elder.name}</span>
+  `;
   document.getElementById('care-treat-art').innerHTML = treat.svg;
   document.getElementById('care-treat-lbl').textContent = treat.name;
 
-  const greet = getTimeGreeting();
-  speech.textContent = `देखो, ${elder.name} बाहर आ रहे हैं...`;
+  speech.textContent = `${elder.name} चलकर आ रहे हैं...`;
   overlay.classList.add('show');
+  sfxDoorOpen();
+  sfxFootsteps(4);
 
-  // Step 1: Door opens automatically
+  const greet = getTimeGreeting();
+  const line = `${greet}! देखो ${elder.line} ${treat.name} ${elder.verb}! जल्दी से ${treat.action}!`;
   setTimeout(() => {
-    playPop();
-    door.classList.add('open');
-  }, 350);
-
-  // Step 2: Elder walks out toward Rayna with ONE surprise treat
-  setTimeout(() => {
-    actor.classList.add('arrived');
-    burstAtEl(actor, 24);
-    playWin();
-    const line = `${greet}! देखो ${elder.line} ${treat.name} ${elder.verb}! जल्दी से ${treat.action}!`;
     speech.textContent = line;
-    speakNow(line, 'hi-IN');
-  }, 850);
+    speakCharacter(elder.id, line);
+  }, 650);
 }
 
 function consumeCareTreat() {
   if (!activeCareTreat) return;
   const treatBtn = document.getElementById('care-treat-btn');
-  if (treatBtn.classList.contains('flying') || treatBtn.classList.contains('finished')) return;
-
-  playGulp();
-  treatBtn.classList.add('flying');
-  burstAtEl(treatBtn, 32);
+  if (treatBtn.classList.contains('finished')) return;
+  sfxEatDrink();
+  burstAtEl(treatBtn, 28);
+  treatBtn.classList.add('finished');
   addStar(5);
-
-  // Rayna cheers & jumps!
-  const raynaRig = document.querySelector('#care-rayna-slot .char-rig');
-  if (raynaRig) { raynaRig.classList.remove('idle'); raynaRig.classList.add('cheering'); }
-
   document.getElementById('care-speech').textContent = activeCareTreat.done;
-  speakNow(activeCareTreat.done, 'hi-IN');
-
-  setTimeout(() => {
-    treatBtn.classList.add('finished');
-    playWin();
-  }, 650);
-
-  // Elder waves Bye-Bye and walks back inside!
-  setTimeout(() => {
-    const actor = document.getElementById('elder-actor');
-    actor.classList.remove('arrived');
-    actor.classList.add('leaving');
-    document.getElementById('care-speech').textContent = 'शाबाश रायना! अब फिर से मज़े से खेलो!';
-    setTimeout(() => {
-      document.getElementById('care-door').classList.remove('open');
-      setTimeout(() => endCaretakingBreak(), 700);
-    }, 650);
-  }, 2400);
+  speakCharacter('rayna', activeCareTreat.done);
+  setTimeout(() => sfxWin(), 450);
+  setTimeout(() => endCaretakingBreak(), 2800);
 }
 
 function endCaretakingBreak() {
   document.getElementById('care-overlay').classList.remove('show');
-  careBusy = false;
 }
 
-/* --- 5-MINUTE FULL FAMILY PLAYTIME BREAK --- */
 function triggerFamilyPlaytime() {
   closeSpotlight();
   endCaretakingBreak();
   stopCarnival();
 
   const overlay = document.getElementById('party-overlay');
-  const door = document.getElementById('party-door');
-  const walker = document.getElementById('party-rayna-walker');
-  const crowd = document.getElementById('party-crowd');
-  const ball = document.getElementById('party-ball');
   const speech = document.getElementById('party-speech');
+  const grid = document.getElementById('party-grid');
 
-  door.classList.remove('open');
-  walker.classList.remove('at-door', 'playing');
-  crowd.classList.remove('out');
-  ball.style.display = 'none';
+  grid.classList.remove('active');
+  grid.innerHTML = '';
 
-  walker.innerHTML = buildCharRig('assets/images/rayna.png', 'रायना', '#ff4081', '#ffd600', 'walking', true);
-
-  // Populate all other 9 family members ready to come out
-  crowd.innerHTML = '';
-  ALL_FAMILY.filter(m => m.id !== 'rayna').forEach(m => {
-    const cell = document.createElement('div');
-    cell.className = 'party-member-cell';
-    cell.innerHTML = `<img src="${m.img}" alt="${m.name}"><span>${m.name}</span>`;
-    cell.onclick = () => {
-      if (m.id === 'dev') playBark(); else playWin();
-      burstAtEl(cell, 24);
+  ALL_FAMILY.forEach(m => {
+    const card = document.createElement('div');
+    card.className = 'party-card';
+    card.innerHTML = `<img src="${m.img}" alt="${m.name}" class="clean-avatar-sm" style="width:54px;height:54px;--ring:#ff4081;"><span>${m.name}</span>`;
+    card.onclick = () => {
+      if (m.id === 'dev') sfxBark(); else sfxWin();
+      burstAtEl(card, 20);
       addStar(2);
-      const cheer = `${m.name} बोल रहे हैं, शाबाश मेरी प्यारी रायना! चलो खेलें!`;
-      speech.textContent = cheer;
-      speakNow(cheer, 'hi-IN');
+      speech.textContent = m.line;
+      speakCharacter(m.id, m.line);
     };
-    crowd.appendChild(cell);
+    grid.appendChild(card);
   });
 
-  speech.textContent = '5 मिनट का फ़ैमिली ब्रेक! रायना सबको बुलाने घर जा रही है...';
   overlay.classList.add('show');
-  speakNow('ब्रेक टाइम हो गया! देखो रायना सबको घर से बुलाने जा रही है!', 'hi-IN');
+  runPartyCallSequence();
 
-  // Step 1: Rayna walks to the door
-  setTimeout(() => {
-    walker.classList.add('at-door');
-  }, 350);
-
-  // Step 2: Rayna knocks & calls everyone
-  setTimeout(() => {
-    playKnock();
-    speech.textContent = 'खट-खट! मम्मा, डैडी, दादा, दादी, सब बाहर आओ! रायना के साथ खेलो!';
-    speakNow('मम्मा, डैडी, दादा, दादी, सब बाहर आओ! चलो रायना के साथ खेलें!', 'hi-IN');
-  }, 1500);
-
-  // Step 3: Door swings open & ALL family members rush out to play!
-  setTimeout(() => {
-    door.classList.add('open');
-    playWin();
-    walker.classList.remove('at-door');
-    walker.classList.add('playing');
-    walker.innerHTML = buildCharRig('assets/images/rayna.png', 'रायना', '#ff4081', '#ffd600', 'cheering', true);
-    crowd.classList.add('out');
-    ball.style.display = 'block';
-    spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 42);
-    speech.textContent = 'हुर्रे! पूरा परिवार बाहर आ गया! गेंद और सबको छूकर खेलो रायना!';
-  }, 2800);
-
-  // 90-second (1.5 minute) Playtime Countdown
   partySecondsLeft = 90;
   updatePartyTimer();
   if (partyCountdown) clearInterval(partyCountdown);
   partyCountdown = setInterval(() => {
     partySecondsLeft--;
     updatePartyTimer();
-    if (partySecondsLeft <= 0) {
-      endFamilyPlaytime();
-    }
+    if (partySecondsLeft <= 0) endFamilyPlaytime();
   }, 1000);
+}
+
+function runPartyCallSequence() {
+  const speech = document.getElementById('party-speech');
+  const grid = document.getElementById('party-grid');
+  grid.classList.remove('active');
+  speech.textContent = 'रायना घर के दरवाज़े पर जा रही है...';
+  sfxFootsteps(4);
+  speakCharacter('rayna', 'चलो सब बाहर आओ, खेलने का टाइम हो गया!');
+
+  setTimeout(() => {
+    sfxKnock();
+    sfxDoorOpen();
+    speech.textContent = 'दरवाज़ा खुला! पूरा परिवार खेलने बाहर आ गया!';
+    grid.classList.add('active');
+    sfxWin();
+  }, 1300);
 }
 
 function updatePartyTimer() {
@@ -1739,30 +1509,40 @@ function updatePartyTimer() {
   document.getElementById('party-timer-lbl').textContent = `${m}:${s}`;
 }
 
-function kickPartyBall() {
-  const ball = document.getElementById('party-ball');
-  playPop();
-  burstAtEl(ball, 26);
-  addStar(3);
-  ball.style.left = (10 + Math.random() * 72) + '%';
-  ball.style.top = (18 + Math.random() * 44) + '%';
-  ball.style.transform = `rotate(${Math.floor(Math.random() * 360)}deg) scale(1.15)`;
-  const cheers = ['शाबाश रायना! क्या किक मारी!', 'वाह रायना! गेंद उड़ गई!', 'हुर्रे! सब ताली बजाओ रायना के लिए!'];
-  const c = cheers[Math.floor(Math.random() * cheers.length)];
-  document.getElementById('party-speech').textContent = c;
-  speakNow(c, 'hi-IN');
-}
-
 function endFamilyPlaytime() {
   if (partyCountdown) { clearInterval(partyCountdown); partyCountdown = null; }
   document.getElementById('party-overlay').classList.remove('show');
-  playPop();
-  speakNow('बहुत मज़ा आया! अब फिर से खेलते और सीखते हैं रायना!', 'hi-IN');
+  sfxTap();
+  speakCharacter('rayna', 'बहुत मज़ा आया! अब फिर से खेलते हैं!');
 }
 
-/* =========================================
-   6. EDUCATIONAL DATA BANKS
-========================================= */
+/* =========================================================
+   5. RICH GRADIENT VECTOR ART FOR SAFARI ITEMS
+========================================================= */
+function safariSvg(key) {
+  const map = {
+    lion: `<svg viewBox="0 0 100 100"><defs><radialGradient id="lng" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#ffd54f"/><stop offset="100%" stop-color="#e65100"/></radialGradient></defs><circle cx="50" cy="52" r="38" fill="#bf360c"/><circle cx="50" cy="52" r="27" fill="url(#lng)"/><circle cx="39" cy="48" r="4" fill="#3e2723"/><circle cx="61" cy="48" r="4" fill="#3e2723"/><polygon points="50,54 44,61 56,61" fill="#d84315"/><path d="M41 66 Q50 73 59 66" stroke="#3e2723" stroke-width="3.2" fill="none"/></svg>`,
+    elephant: `<svg viewBox="0 0 100 100"><defs><linearGradient id="elg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#cfd8dc"/><stop offset="100%" stop-color="#78909c"/></linearGradient></defs><ellipse cx="22" cy="52" rx="18" ry="26" fill="url(#elg)"/><ellipse cx="78" cy="52" rx="18" ry="26" fill="url(#elg)"/><circle cx="50" cy="48" r="26" fill="url(#elg)"/><path d="M50 56 Q50 86 65 83" stroke="#90a4ae" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="40" cy="44" r="3.5" fill="#263238"/><circle cx="60" cy="44" r="3.5" fill="#263238"/></svg>`,
+    cat: `<svg viewBox="0 0 100 100"><polygon points="22,42 30,14 48,32" fill="#ffb74d"/><polygon points="78,42 70,14 52,32" fill="#ffb74d"/><circle cx="50" cy="56" r="28" fill="#ffe0b2"/><circle cx="40" cy="52" r="4" fill="#212121"/><circle cx="60" cy="52" r="4" fill="#212121"/><polygon points="50,58 46,63 54,63" fill="#ff4081"/></svg>`,
+    cow: `<svg viewBox="0 0 100 100"><ellipse cx="22" cy="36" rx="12" ry="8" fill="#4e342e"/><ellipse cx="78" cy="36" rx="12" ry="8" fill="#4e342e"/><rect x="24" y="26" width="52" height="54" rx="22" fill="#fff"/><ellipse cx="50" cy="68" rx="22" ry="14" fill="#ffab91"/><circle cx="40" cy="44" r="4" fill="#212121"/><circle cx="60" cy="44" r="4" fill="#212121"/></svg>`,
+    rabbit: `<svg viewBox="0 0 100 100"><ellipse cx="38" cy="26" rx="9" ry="22" fill="#fff"/><ellipse cx="62" cy="26" rx="9" ry="22" fill="#fff"/><ellipse cx="38" cy="26" rx="4" ry="15" fill="#f48fb1"/><ellipse cx="62" cy="26" rx="4" ry="15" fill="#f48fb1"/><circle cx="50" cy="62" r="26" fill="#fff"/><circle cx="41" cy="58" r="3.5" fill="#212121"/><circle cx="59" cy="58" r="3.5" fill="#212121"/></svg>`,
+    fish: `<svg viewBox="0 0 100 100"><polygon points="72,50 94,30 94,70" fill="#ff7043"/><ellipse cx="46" cy="50" rx="32" ry="22" fill="#29b6f6" stroke="#fff" stroke-width="3"/><circle cx="28" cy="44" r="4.5" fill="#fff"/><circle cx="27" cy="44" r="2.2" fill="#000"/></svg>`,
+    apple: TREATS[5].svg,
+    mango: TREATS[4].svg,
+    banana: `<svg viewBox="0 0 100 100"><path d="M22 64 C36 86 76 76 82 28 C72 56 46 66 22 64 Z" fill="#ffeb3b" stroke="#f57f17" stroke-width="4"/></svg>`,
+    grapes: `<svg viewBox="0 0 100 100"><circle cx="38" cy="38" r="11" fill="#8e24aa"/><circle cx="62" cy="38" r="11" fill="#9c27b0"/><circle cx="50" cy="44" r="11" fill="#ab47bc"/><circle cx="42" cy="58" r="11" fill="#8e24aa"/><circle cx="58" cy="58" r="11" fill="#9c27b0"/><circle cx="50" cy="74" r="11" fill="#7b1fa2"/></svg>`,
+    watermelon: `<svg viewBox="0 0 100 100"><path d="M12 52 A38 38 0 0 0 88 52 Z" fill="#2e7d32"/><path d="M18 52 A32 32 0 0 0 82 52 Z" fill="#ff1744"/></svg>`,
+    orange: `<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="32" fill="#ff6d00" stroke="#fff" stroke-width="3"/><ellipse cx="62" cy="22" rx="11" ry="5" fill="#00c853" transform="rotate(-18 62 22)"/></svg>`,
+    tomato: `<svg viewBox="0 0 100 100"><defs><radialGradient id="tmg" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#ff5252"/><stop offset="100%" stop-color="#b71c1c"/></radialGradient></defs><circle cx="50" cy="56" r="30" fill="url(#tmg)" stroke="#fff" stroke-width="3"/><polygon points="50,20 56,30 68,26 58,36 42,36 32,26 44,30" fill="#43a047"/></svg>`,
+    carrot: `<svg viewBox="0 0 100 100"><defs><linearGradient id="crg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffa726"/><stop offset="100%" stop-color="#e65100"/></linearGradient></defs><polygon points="28,34 72,34 50,90" fill="url(#crg)" stroke="#fff" stroke-width="3"/><path d="M50 34 L38 14 M50 34 L50 10 M50 34 L62 14" stroke="#00c853" stroke-width="6" stroke-linecap="round"/></svg>`,
+    brinjal: `<svg viewBox="0 0 100 100"><defs><linearGradient id="brg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#9c27b0"/><stop offset="100%" stop-color="#4a148c"/></linearGradient></defs><path d="M50 26 C68 28 76 62 66 80 C56 92 34 90 30 74 C26 56 36 26 50 26 Z" fill="url(#brg)" stroke="#fff" stroke-width="3"/><path d="M40 30 Q50 18 60 30 L50 16 Z" fill="#43a047"/></svg>`,
+    potato: `<svg viewBox="0 0 100 100"><defs><radialGradient id="ptg" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#e6be8a"/><stop offset="100%" stop-color="#8d6e63"/></radialGradient></defs><ellipse cx="50" cy="54" rx="34" ry="26" fill="url(#ptg)" stroke="#fff" stroke-width="3"/></svg>`,
+    peas: `<svg viewBox="0 0 100 100"><path d="M16 64 Q50 92 84 36 Q50 20 16 64 Z" fill="#2e7d32" stroke="#fff" stroke-width="3"/><circle cx="36" cy="58" r="9" fill="#76ff03"/><circle cx="52" cy="54" r="9" fill="#76ff03"/><circle cx="66" cy="46" r="8" fill="#76ff03"/></svg>`,
+    corn: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="48" rx="18" ry="34" fill="#ffd600" stroke="#fff" stroke-width="3"/><path d="M32 52 Q26 84 50 86 Q74 84 68 52 Q50 70 32 52 Z" fill="#43a047"/></svg>`
+  };
+  return map[key] || map.apple;
+}
+
 const ABC_LIST = [
   ['A','Apple','सेब'],['B','Ball','गेंद'],['C','Cat','बिल्ली'],['D','Dog','कुत्ता'],
   ['E','Elephant','हाथी'],['F','Fish','मछली'],['G','Grapes','अंगूर'],['H','House','घर'],
@@ -1796,30 +1576,6 @@ const TILE_GRADIENTS = [
   'linear-gradient(160deg,#ff6a00,#ee0979)'
 ];
 
-function safariSvg(key) {
-  const map = {
-    lion: `<svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="38" fill="#e65100"/><circle cx="50" cy="52" r="26" fill="#ffd54f"/><circle cx="39" cy="48" r="4" fill="#3e2723"/><circle cx="61" cy="48" r="4" fill="#3e2723"/><polygon points="50,54 44,61 56,61" fill="#bf360c"/><path d="M42 66 Q50 72 58 66" stroke="#3e2723" stroke-width="3" fill="none"/></svg>`,
-    elephant: `<svg viewBox="0 0 100 100"><ellipse cx="22" cy="52" rx="18" ry="26" fill="#90a4ae"/><ellipse cx="78" cy="52" rx="18" ry="26" fill="#90a4ae"/><circle cx="50" cy="48" r="26" fill="#b0bec5"/><path d="M50 56 Q50 86 64 84" stroke="#90a4ae" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="40" cy="44" r="3.5" fill="#263238"/><circle cx="60" cy="44" r="3.5" fill="#263238"/></svg>`,
-    cat: `<svg viewBox="0 0 100 100"><polygon points="22,42 30,14 48,32" fill="#ffb74d"/><polygon points="78,42 70,14 52,32" fill="#ffb74d"/><circle cx="50" cy="56" r="28" fill="#ffcc80"/><circle cx="40" cy="52" r="4" fill="#212121"/><circle cx="60" cy="52" r="4" fill="#212121"/><polygon points="50,58 46,63 54,63" fill="#ff4081"/></svg>`,
-    cow: `<svg viewBox="0 0 100 100"><ellipse cx="22" cy="36" rx="12" ry="8" fill="#4e342e"/><ellipse cx="78" cy="36" rx="12" ry="8" fill="#4e342e"/><rect x="24" y="26" width="52" height="54" rx="22" fill="#fff"/><ellipse cx="50" cy="68" rx="22" ry="14" fill="#ffab91"/><circle cx="40" cy="44" r="4" fill="#212121"/><circle cx="60" cy="44" r="4" fill="#212121"/></svg>`,
-    rabbit: `<svg viewBox="0 0 100 100"><ellipse cx="38" cy="26" rx="9" ry="22" fill="#fff"/><ellipse cx="62" cy="26" rx="9" ry="22" fill="#fff"/><ellipse cx="38" cy="26" rx="4" ry="15" fill="#f48fb1"/><ellipse cx="62" cy="26" rx="4" ry="15" fill="#f48fb1"/><circle cx="50" cy="62" r="26" fill="#fff"/><circle cx="41" cy="58" r="3.5" fill="#212121"/><circle cx="59" cy="58" r="3.5" fill="#212121"/></svg>`,
-    fish: `<svg viewBox="0 0 100 100"><polygon points="72,50 94,30 94,70" fill="#ff7043"/><ellipse cx="46" cy="50" rx="32" ry="22" fill="#29b6f6" stroke="#fff" stroke-width="3"/><circle cx="28" cy="44" r="4.5" fill="#fff"/><circle cx="27" cy="44" r="2.2" fill="#000"/></svg>`,
-    apple: TREATS[5].svg,
-    mango: TREATS[4].svg,
-    banana: `<svg viewBox="0 0 100 100"><path d="M22 64 C36 86 76 76 82 28 C72 56 46 66 22 64 Z" fill="#ffeb3b" stroke="#f57f17" stroke-width="4"/></svg>`,
-    grapes: `<svg viewBox="0 0 100 100"><circle cx="38" cy="38" r="11" fill="#8e24aa"/><circle cx="62" cy="38" r="11" fill="#9c27b0"/><circle cx="50" cy="44" r="11" fill="#ab47bc"/><circle cx="42" cy="58" r="11" fill="#8e24aa"/><circle cx="58" cy="58" r="11" fill="#9c27b0"/><circle cx="50" cy="74" r="11" fill="#7b1fa2"/></svg>`,
-    watermelon: `<svg viewBox="0 0 100 100"><path d="M12 52 A38 38 0 0 0 88 52 Z" fill="#2e7d32"/><path d="M18 52 A32 32 0 0 0 82 52 Z" fill="#ff1744"/><circle cx="38" cy="62" r="2.8" fill="#212121"/><circle cx="50" cy="68" r="2.8" fill="#212121"/><circle cx="62" cy="62" r="2.8" fill="#212121"/></svg>`,
-    orange: `<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="32" fill="#ff6d00" stroke="#fff" stroke-width="3"/><ellipse cx="62" cy="22" rx="11" ry="5" fill="#00c853" transform="rotate(-18 62 22)"/></svg>`,
-    tomato: `<svg viewBox="0 0 100 100"><circle cx="50" cy="56" r="30" fill="#e53935" stroke="#fff" stroke-width="3"/><polygon points="50,20 56,30 68,26 58,36 42,36 32,26 44,30" fill="#43a047"/></svg>`,
-    carrot: `<svg viewBox="0 0 100 100"><polygon points="28,34 72,34 50,90" fill="#ff6d00" stroke="#fff" stroke-width="3"/><path d="M50 34 L38 14 M50 34 L50 10 M50 34 L62 14" stroke="#00c853" stroke-width="6" stroke-linecap="round"/></svg>`,
-    brinjal: `<svg viewBox="0 0 100 100"><path d="M50 26 C68 28 76 62 66 80 C56 92 34 90 30 74 C26 56 36 26 50 26 Z" fill="#6a1b9a" stroke="#fff" stroke-width="3"/><path d="M40 30 Q50 18 60 30 L50 16 Z" fill="#43a047"/></svg>`,
-    potato: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="54" rx="34" ry="26" fill="#d7a86e" stroke="#fff" stroke-width="3"/></svg>`,
-    peas: `<svg viewBox="0 0 100 100"><path d="M16 64 Q50 92 84 36 Q50 20 16 64 Z" fill="#2e7d32" stroke="#fff" stroke-width="3"/><circle cx="36" cy="58" r="9" fill="#76ff03"/><circle cx="52" cy="54" r="9" fill="#76ff03"/><circle cx="66" cy="46" r="8" fill="#76ff03"/></svg>`,
-    corn: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="48" rx="18" ry="34" fill="#ffd600" stroke="#fff" stroke-width="3"/><path d="M32 52 Q26 84 50 86 Q74 84 68 52 Q50 70 32 52 Z" fill="#43a047"/></svg>`
-  };
-  return map[key] || map.apple;
-}
-
 const SAFARI = {
   animals: [
     { key: 'lion', hi: 'शेर', en: 'Lion', bg: 'linear-gradient(160deg,#ff9800,#e65100)' },
@@ -1847,17 +1603,11 @@ const SAFARI = {
   ]
 };
 
-/* =========================================
-   7. NAVIGATION & SPLASH INIT
-========================================= */
+/* =========================================================
+   6. NAVIGATION & ZONE RENDERERS
+========================================================= */
 let balloonTimer = null;
 let familyQuizTarget = null;
-
-// Build Splash 3D Animated Characters (Rayna + Chhota + Dev)
-document.getElementById('splash-stage').innerHTML =
-  buildCharRig('assets/images/chhota.png', 'छोटा', '#00bcd4', '#fff', 'idle', false) +
-  buildCharRig('assets/images/rayna.png', 'रायना', '#ff4081', '#ffd600', 'cheering', true) +
-  buildCharRig('assets/images/dev.png', 'देव', '#ff9800', '#4dd0e1', 'idle', false);
 
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -1866,32 +1616,18 @@ function showScreen(id) {
 
 function enterIsland() {
   initAudio();
-  playWin();
+  sfxWin();
   const greet = getTimeGreeting();
   document.getElementById('hub-greet-line').textContent = `${greet}!`;
   showScreen('screen-hub');
-  speakNow(`${greet}! आओ अपनी जादुई दुनिया में खेलते हैं!`, 'hi-IN');
+  speakCharacter('rayna', `${greet}! आओ साथ पढ़ते और खेलते हैं!`);
   startFiveMinuteScheduler();
 }
 
 function goHub() {
   stopCarnival();
-  playPop();
+  sfxTap();
   showScreen('screen-hub');
-}
-
-function cheerRaynaIdentity(el) {
-  playWin();
-  burstAtEl(el, 26);
-  addStar(2);
-  speakNow('ये कौन है? ये तो हमारी प्यारी बिटिया रायना है! मेरा नाम रायना है!', 'hi-IN');
-}
-
-function tapKidPal(name, line, el) {
-  playPop();
-  burstAtEl(el, 18);
-  addStar(1);
-  speakNow(line, 'hi-IN');
 }
 
 function openSpotlight(visualHtml, title, sub) {
@@ -1901,16 +1637,13 @@ function openSpotlight(visualHtml, title, sub) {
   document.getElementById('spotlight').classList.add('show');
 }
 function closeSpotlight() {
-  playPop();
+  sfxTap();
   document.getElementById('spotlight').classList.remove('show');
 }
 
-/* =========================================
-   8. ZONE RENDERERS
-========================================= */
 function openZone(zone) {
   stopCarnival();
-  playWin();
+  sfxWin();
   const titleEl = document.getElementById('zone-title');
   const tabsEl = document.getElementById('zone-tabs');
   const bodyEl = document.getElementById('zone-content');
@@ -1921,21 +1654,21 @@ function openZone(zone) {
 
   if (zone === 'myname') {
     titleEl.textContent = 'मेरा नाम: रायना';
-    renderNameBondingZone(bodyEl);
+    renderNameZone(bodyEl);
   } else if (zone === 'abc') {
-    titleEl.textContent = 'A B C मैजिक फ़ॉरेस्ट';
+    titleEl.textContent = 'A B C जादू';
     renderABC(bodyEl);
   } else if (zone === 'hindi') {
-    titleEl.textContent = 'हिंदी वर्णमाला महल';
+    titleEl.textContent = 'हिंदी वर्णमाला';
     renderHindi(tabsEl, bodyEl);
   } else if (zone === 'numbers') {
-    titleEl.textContent = '1–100 गिनती रॉकेट';
+    titleEl.textContent = '1–100 गिनती';
     renderNumbers(tabsEl, bodyEl);
   } else if (zone === 'safari') {
     titleEl.textContent = 'जंगल और बगीचा सफ़ारी';
     renderSafari(tabsEl, bodyEl);
   } else if (zone === 'family') {
-    titleEl.textContent = 'मेरा परिवार महल';
+    titleEl.textContent = 'मेरा परिवार';
     renderFamily(bodyEl);
   } else if (zone === 'carnival') {
     titleEl.textContent = 'गुब्बारा और बाजा मेला';
@@ -1943,80 +1676,79 @@ function openZone(zone) {
   }
 }
 
-/* --- ZONE: MY NAME IS RAYNA (SUBCONSCIOUS SCHOOL-NAME BONDING!) --- */
-function renderNameBondingZone(bodyEl) {
-  const enLetters = ['R', 'A', 'Y', 'N', 'A'];
-  const hiLetters = ['रा', 'य', 'ना'];
+function renderNameZone(bodyEl) {
+  const en = ['R','A','Y','N','A'];
+  const hi = ['रा','य','ना'];
   bodyEl.innerHTML = `
     <div class="name-stage">
-      <div style="margin-bottom:8px;" onclick="playFullNameMagic()">
-        ${buildCharRig('assets/images/rayna.png', 'रायना (RAYNA)', '#ff4081', '#ffd600', 'cheering', true)}
+      <div style="display:flex;justify-content:center;" onclick="playFullNameMagic()">
+        <img src="assets/images/rayna.png" alt="Rayna" class="clean-avatar" style="--ring:#ff4081;">
       </div>
-      <p style="font-size:1.05rem;font-weight:900;color:#ad1457;margin-top:8px;">अक्षरों पर टच करो और अपना जादुई नाम चमकाओ!</p>
+      <p style="font-size:1.02rem;font-weight:900;color:#ad1457;margin-top:10px;">अक्षरों पर टच करो और अपना नाम बोलो: रायना!</p>
       <div class="name-letters-row" id="en-name-row"></div>
       <div class="name-letters-row" id="hi-name-row"></div>
-      <button class="btn-3d btn-play" style="margin-top:10px;padding:12px 28px;font-size:1.1rem;" onclick="playFullNameMagic()">मेरा नाम बोलो: रायना!</button>
+      <button class="btn-3d btn-play" style="margin-top:10px;padding:12px 26px;font-size:1.05rem;" onclick="playFullNameMagic()">पूरा नाम बोलो: रायना</button>
     </div>
   `;
   const enRow = document.getElementById('en-name-row');
-  enLetters.forEach((ch, idx) => {
+  en.forEach((ch, idx) => {
     const t = document.createElement('div');
     t.className = 'name-letter-tile';
     t.id = 'nl-en-' + idx;
     t.style.background = TILE_GRADIENTS[idx % TILE_GRADIENTS.length];
     t.textContent = ch;
     t.onclick = () => {
-      playTone(440 + idx * 85, 0.25, 'triangle', 0.28);
+      sfxTap();
       t.classList.add('lit');
-      setTimeout(() => t.classList.remove('lit'), 480);
-      burstAtEl(t, 22);
+      setTimeout(() => t.classList.remove('lit'), 420);
+      burstAtEl(t, 20);
       addStar(2);
-      speakNow(ch, 'en-IN');
+      speakText(ch, 'english');
     };
     enRow.appendChild(t);
   });
 
   const hiRow = document.getElementById('hi-name-row');
-  hiLetters.forEach((ch, idx) => {
+  hi.forEach((ch, idx) => {
     const t = document.createElement('div');
     t.className = 'name-letter-tile';
     t.style.width = '68px';
     t.style.background = TILE_GRADIENTS[(idx + 2) % TILE_GRADIENTS.length];
     t.textContent = ch;
     t.onclick = () => {
-      playWin();
+      sfxWin();
       t.classList.add('lit');
-      setTimeout(() => t.classList.remove('lit'), 480);
-      burstAtEl(t, 24);
+      setTimeout(() => t.classList.remove('lit'), 420);
+      burstAtEl(t, 22);
       addStar(2);
-      speakNow(ch, 'hi-IN');
+      speakCharacter('rayna', ch);
     };
     hiRow.appendChild(t);
   });
-  speakNow('देखो ये हमारी प्यारी बिटिया रायना है! चलो अपना नाम चमकाते हैं!', 'hi-IN');
+  speakCharacter('rayna', 'ये मैं हूँ रायना! चलो अपना नाम सीखते हैं!');
 }
 
 function playFullNameMagic() {
-  const letters = ['R', 'A', 'Y', 'N', 'A'];
+  const letters = ['R','A','Y','N','A'];
   letters.forEach((ch, i) => {
     setTimeout(() => {
       const el = document.getElementById('nl-en-' + i);
       if (el) {
         el.classList.add('lit');
-        burstAtEl(el, 18);
-        playTone(440 + i * 95, 0.2, 'triangle', 0.25);
-        setTimeout(() => el.classList.remove('lit'), 420);
+        burstAtEl(el, 16);
+        sfxTap();
+        setTimeout(() => el.classList.remove('lit'), 380);
       }
-    }, i * 320);
+      speakText(ch, 'english');
+    }, i * 420);
   });
   setTimeout(() => {
-    playWin();
+    sfxWin();
     addStar(5);
-    speakNow('आर, ए, वाई, एन, ए... रायना! मेरा प्यारा नाम है रायना! शाबाश रायना!', 'hi-IN');
-  }, 1700);
+    speakCharacter('rayna', 'मेरा नाम है रायना! शाबाश रायना!');
+  }, 2250);
 }
 
-/* --- ABC --- */
 function renderABC(bodyEl) {
   const grid = document.createElement('div');
   grid.className = 'tile-grid-3';
@@ -2026,11 +1758,11 @@ function renderABC(bodyEl) {
     t.style.background = TILE_GRADIENTS[idx % TILE_GRADIENTS.length];
     t.innerHTML = `<div class="tile-big">${item[0]}</div><div class="tile-sub">${item[1]}</div>`;
     t.onclick = () => {
-      playPop();
-      burstAtEl(t, 20);
+      sfxTap();
+      burstAtEl(t, 18);
       addStar(1);
-      openSpotlight(`<div style="font-size:5.8rem;font-weight:900;color:#ff3d77;text-shadow:0 6px 0 #ffd600;">${item[0]}</div>`, `${item[0]} for ${item[1]}`, `${item[2]} • शाबाश रायना!`);
-      speakNow(`${item[0]} for ${item[1]}`, 'en-IN');
+      openSpotlight(`<div style="font-size:5.6rem;font-weight:900;color:#ff3d77;">${item[0]}</div>`, `${item[0]} for ${item[1]}`, `${item[2]} • शाबाश रायना!`);
+      speakText(`${item[0]} for ${item[1]}`, 'english');
       recordLearningAction();
     };
     grid.appendChild(t);
@@ -2038,7 +1770,6 @@ function renderABC(bodyEl) {
   bodyEl.appendChild(grid);
 }
 
-/* --- HINDI --- */
 function renderHindi(tabsEl, bodyEl) {
   tabsEl.style.display = 'flex';
   const showGroup = (list, activeIdx) => {
@@ -2047,7 +1778,7 @@ function renderHindi(tabsEl, bodyEl) {
       const b = document.createElement('button');
       b.className = 'tab-pill' + (i === activeIdx ? ' active' : '');
       b.textContent = lbl;
-      b.onclick = () => { playPop(); showGroup(i === 0 ? HINDI_SWAR : HINDI_VYANJAN, i); };
+      b.onclick = () => { sfxTap(); showGroup(i === 0 ? HINDI_SWAR : HINDI_VYANJAN, i); };
       tabsEl.appendChild(b);
     });
     bodyEl.innerHTML = '';
@@ -2059,11 +1790,11 @@ function renderHindi(tabsEl, bodyEl) {
       t.style.background = TILE_GRADIENTS[idx % TILE_GRADIENTS.length];
       t.innerHTML = `<div class="tile-big">${item[0]}</div><div class="tile-sub">${item[1]}</div>`;
       t.onclick = () => {
-        playPop();
-        burstAtEl(t, 20);
+        sfxTap();
+        burstAtEl(t, 18);
         addStar(1);
-        openSpotlight(`<div style="font-size:5.4rem;font-weight:900;color:#e65100;text-shadow:0 5px 0 #ffeb3b;">${item[0]}</div>`, `${item[0]} से ${item[1]}`, 'शाबाश रायना!');
-        speakNow(`${item[0]} से ${item[1]}! शाबाश रायना!`, 'hi-IN');
+        openSpotlight(`<div style="font-size:5.4rem;font-weight:900;color:#e65100;">${item[0]}</div>`, `${item[0]} से ${item[1]}`, 'शाबाश रायना!');
+        speakCharacter('rayna', `${item[0]} से ${item[1]}`);
         recordLearningAction();
       };
       grid.appendChild(t);
@@ -2073,7 +1804,6 @@ function renderHindi(tabsEl, bodyEl) {
   showGroup(HINDI_SWAR, 0);
 }
 
-/* --- NUMBERS 1-100 --- */
 function renderNumbers(tabsEl, bodyEl) {
   tabsEl.style.display = 'flex';
   const ranges = [[1,20],[21,40],[41,60],[61,80],[81,100]];
@@ -2083,7 +1813,7 @@ function renderNumbers(tabsEl, bodyEl) {
       const b = document.createElement('button');
       b.className = 'tab-pill' + (i === rIdx ? ' active' : '');
       b.textContent = `${rg[0]}–${rg[1]}`;
-      b.onclick = () => { playPop(); showRange(i); };
+      b.onclick = () => { sfxTap(); showRange(i); };
       tabsEl.appendChild(b);
     });
     bodyEl.innerHTML = '';
@@ -2096,10 +1826,10 @@ function renderNumbers(tabsEl, bodyEl) {
       t.style.background = TILE_GRADIENTS[n % TILE_GRADIENTS.length];
       t.innerHTML = `<div class="tile-big" style="font-size:1.68rem;">${n}</div>`;
       t.onclick = () => {
-        playTone(300 + (n % 20) * 35, 0.16, 'triangle', 0.24);
-        burstAtEl(t, 18);
+        sfxTap();
+        burstAtEl(t, 16);
         addStar(1);
-        speakNow(`${n}`, 'hi-IN');
+        speakCharacter('rayna', `${n}`);
         recordLearningAction();
       };
       grid.appendChild(t);
@@ -2109,7 +1839,6 @@ function renderNumbers(tabsEl, bodyEl) {
   showRange(0);
 }
 
-/* --- SAFARI --- */
 function renderSafari(tabsEl, bodyEl) {
   tabsEl.style.display = 'flex';
   const cats = [
@@ -2123,7 +1852,7 @@ function renderSafari(tabsEl, bodyEl) {
       const b = document.createElement('button');
       b.className = 'tab-pill' + (i === cIdx ? ' active' : '');
       b.textContent = c.label;
-      b.onclick = () => { playPop(); showCat(i); };
+      b.onclick = () => { sfxTap(); showCat(i); };
       tabsEl.appendChild(b);
     });
     bodyEl.innerHTML = '';
@@ -2135,11 +1864,11 @@ function renderSafari(tabsEl, bodyEl) {
       card.style.background = item.bg;
       card.innerHTML = `<div class="safari-art">${safariSvg(item.key)}</div><h3>${item.hi}</h3><span>${item.en}</span>`;
       card.onclick = () => {
-        playWin();
-        burstAtEl(card, 24);
+        sfxAnimalSound(item.key);
+        burstAtEl(card, 22);
         addStar(2);
         openSpotlight(safariSvg(item.key), item.hi, `${item.en} • शाबाश रायना!`);
-        speakNow(`${item.hi}! ${item.en}`, 'hi-IN');
+        setTimeout(() => speakCharacter('rayna', `${item.hi}! ${item.en}`), 320);
         recordLearningAction();
       };
       grid.appendChild(card);
@@ -2149,7 +1878,6 @@ function renderSafari(tabsEl, bodyEl) {
   showCat(0);
 }
 
-/* --- FAMILY QUIZ --- */
 function renderFamily(bodyEl) {
   familyQuizTarget = null;
   bodyEl.innerHTML = `
@@ -2163,26 +1891,26 @@ function renderFamily(bodyEl) {
   ALL_FAMILY.forEach(f => {
     const card = document.createElement('div');
     card.className = 'family-card';
-    card.innerHTML = `<img src="${f.img}" alt="${f.name}"><h3>${f.name}</h3><p>टच करो!</p>`;
+    card.innerHTML = `<img src="${f.img}" alt="${f.name}" class="clean-avatar-sm" style="width:94px;height:94px;--ring:#ff9800;"><h3>${f.name}</h3><p>टच करो!</p>`;
     card.onclick = () => {
-      burstAtEl(card, 24);
+      burstAtEl(card, 22);
       if (familyQuizTarget) {
         if (f.id === familyQuizTarget.id) {
-          playWin();
+          sfxWin();
           addStar(5);
           openSpotlight(`<img src="${f.img}">`, 'शाबाश रायना!', `बिल्कुल सही! ये हैं ${f.name}!`);
-          speakNow(`शाबाश रायना! बिल्कुल सही! ये हैं ${f.name}!`, 'hi-IN');
+          speakCharacter(f.id, `शाबाश रायना! बिल्कुल सही! ये हैं ${f.name}!`);
           familyQuizTarget = null;
           document.getElementById('fq-msg').textContent = 'वाह रायना! फिर से खेलो "पहचानो कौन?"!';
         } else {
-          playTone(220, 0.22, 'sawtooth', 0.16);
-          speakNow(`नहीं रायना, ये ${f.name} हैं। फिर से ढूँढो ${familyQuizTarget.name} कहाँ हैं?`, 'hi-IN');
+          sfxTap();
+          speakCharacter('rayna', `ये ${f.name} हैं। ढूँढो ${familyQuizTarget.name} कहाँ हैं?`);
         }
       } else {
-        if (f.id === 'dev') playBark(); else playPop();
+        if (f.id === 'dev') sfxBark(); else sfxWin();
         addStar(1);
         openSpotlight(`<img src="${f.img}">`, f.name, f.line);
-        speakNow(f.line, 'hi-IN');
+        speakCharacter(f.id, f.line);
       }
     };
     grid.appendChild(card);
@@ -2191,12 +1919,11 @@ function renderFamily(bodyEl) {
 
 function startFamilyQuiz() {
   familyQuizTarget = ALL_FAMILY[Math.floor(Math.random() * ALL_FAMILY.length)];
-  playWin();
+  sfxWin();
   document.getElementById('fq-msg').textContent = `रायना जल्दी ढूँढो: ${familyQuizTarget.name} कहाँ हैं?`;
-  speakNow(`रायना जल्दी ढूँढो! ${familyQuizTarget.name} कहाँ हैं?`, 'hi-IN');
+  speakCharacter('rayna', `रायना जल्दी ढूँढो! ${familyQuizTarget.name} कहाँ हैं?`);
 }
 
-/* --- CARNIVAL --- */
 function renderCarnival(bodyEl) {
   bodyEl.innerHTML = `
     <div class="carnival-arena" id="balloon-arena"></div>
@@ -2216,7 +1943,14 @@ function renderCarnival(bodyEl) {
     k.textContent = nt.n;
     k.onpointerdown = (e) => {
       e.stopPropagation();
-      playTone(nt.f, 0.35, 'triangle', 0.28);
+      initAudio();
+      if (soundOn && audioCtx) {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(nt.f, audioCtx.currentTime);
+        g.gain.setValueAtTime(0.25, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.32);
+        o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.32);
+      }
       burstAtEl(k, 14);
       addStar(1);
     };
@@ -2233,13 +1967,12 @@ function renderCarnival(bodyEl) {
     b.className = 'float-balloon';
     const col = bColors[Math.floor(Math.random() * bColors.length)];
     const tok = bTokens[Math.floor(Math.random() * bTokens.length)];
-    const dur = 4.2 + Math.random() * 2.5;
+    const dur = 4.2 + Math.random() * 2.4;
     b.style.left = (6 + Math.random() * 76) + '%';
     b.style.animationDuration = dur + 's';
     b.innerHTML = `
       <svg viewBox="0 0 80 100" width="74" height="92">
         <ellipse cx="40" cy="38" rx="30" ry="34" fill="${col}" stroke="#fff" stroke-width="3"/>
-        <ellipse cx="28" cy="24" rx="7" ry="11" fill="rgba(255,255,255,0.45)" transform="rotate(-20 28 24)"/>
         <polygon points="34,72 46,72 40,78" fill="${col}"/>
         <path d="M40 78 Q34 89 42 98" stroke="#fff" stroke-width="2.5" fill="none"/>
       </svg>
@@ -2247,10 +1980,10 @@ function renderCarnival(bodyEl) {
     `;
     b.onpointerdown = (e) => {
       e.stopPropagation();
-      playPop();
-      burstAtEl(b, 26);
+      sfxTap();
+      burstAtEl(b, 24);
       addStar(2);
-      speakNow(tok, 'hi-IN');
+      speakText(tok, /^[A-Z]$/.test(tok) ? 'english' : 'rayna');
       b.remove();
     };
     arena.appendChild(b);
